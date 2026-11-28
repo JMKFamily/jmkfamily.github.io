@@ -204,7 +204,7 @@ const RP_CARD = rpSet('card', [1280, 960, 640]);
 const RP_MISS = [...rpMissing(), ...(RP_CARD.length ? [] : ['card 그림'])];
 const RP_ON = !RP_MISS.length;
 console.log(RP_ON ? 'RedPill 켜짐' : `RedPill 꺼짐 (비어 있음: ${RP_MISS.join(', ')})`);
-const rpTags = () => `<p class="tag-list"><span class="tag tag--proto">${L('개발 중', 'In development')}</span><span class="tag">${L('웹 데모', 'Web demo')}</span><span class="tag">${L('PC 출시 예정', 'Coming to PC')}</span></p>`;
+const rpTags = () => `<p class="tag-list"><span class="tag">${L('웹 데모', 'Web demo')}</span><span class="tag">${L('PC 출시 예정', 'Coming to PC')}</span></p>`;
 const rpFull = (cls = 'btn--ghost') => RP.full ? `<a class="btn ${cls}" href="${RP.full}" rel="noopener">${L('풀버전', 'Full version')}<span class="btn__tag">${L('개발 중', 'In development')}</span></a>` : '';
 const rpCard = (cls = '', style = '') => !RP_ON ? '' : `<a class="game-card game-card--pixel${cls}" href="${RP.href}"${style}>
         <div class="game-card__art">${img(`${RP.art}/card-${RP_CARD[0]}.webp`, 1280, 720, { alt: RP.cardAlt[0], altEn: RP.cardAlt[1], srcset: RP_CARD.map((w) => `${RP.art}/card-${w}.webp ${w}w`).join(', '), sizes: SLOTS.card.main.sizes })}</div>
@@ -456,7 +456,7 @@ if (RP_ON) {
 </section>` : '';
   const rpNotice = `<section class="section section--tight">
   <div class="wrap wrap--narrow">
-    <p class="notice">${L('웹 버전은 프로토타입입니다. 데모는 프롤로그까지, 개발 중인 풀버전은 1부 앞부분까지 플레이할 수 있습니다. 정식 버전은 PC로 나올 예정이고 화면과 내용은 바뀔 수 있습니다.', 'The web version is a prototype. The demo covers the prologue, and the full version, still in development, runs into the start of Part 1. The finished game is planned for PC, and screens and content may change.')}</p>
+    <p class="notice">${L('웹에서는 프롤로그까지 담은 데모를 할 수 있습니다. 정식 버전은 PC용으로 만들고 있고, 화면과 내용은 바뀔 수 있습니다.', 'On the web you can play a demo of the prologue. The full game is being made for PC, and screens and content may change.')}</p>
   </div>
 </section>`;
   const rpBand = `<section class="section section--band play-band">
