@@ -14,7 +14,13 @@ const boardOn = /board:\s*true/.test(readFileSync(new URL('../assets/js/firebase
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ART = '/assets/games/gundraw/art';
 const write = (p, html) => { const f = join(SITE, p); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, html); console.log('쓰기', p); };
-const PLAY = 'https://jmkfamily.github.io/gamehub/games/gundraw/';
+// 2026-11-29 요청자: GunDraw는 웹 빌드 체험을 사이트에서 빼고 스토어 링크만 둠.
+// GD_STORE가 비어 있으면 누를 수 없는 'Google Play 출시 예정' 글자 배지를 냅니다. 공개 출시되면 아래 주소를 넣으세요
+// (로그인 없이 열리는지 먼저 확인. 내부 테스트 중에는 404). Google 공식 배지는 스토어 등록 페이지로 이어질 때만 쓸 수 있어 출시 전에는 글자 배지로 둡니다.
+const GD_STORE = ''; // 'https://play.google.com/store/apps/details?id=com.jmkfamily.gundraw'
+const gdStore = (cls = 'btn--play') => GD_STORE
+  ? `<a class="btn ${cls}" href="${GD_STORE}" rel="noopener">${L('Google Play에서 받기 ↗', 'Get it on Google Play ↗')}</a>`
+  : `<span class="store-soon">${L('Google Play 출시 예정', 'Coming to Google Play')}</span>`;
 
 // 캐릭터 구역 데이터: 비어 있으면 구역을 출력하지 않습니다. 항목 { id, ko, en, lineKo, lineEn }. 원본: gamehub projects/gundraw/assets/v07/web/characters.json
 const CAST = [
@@ -64,9 +70,8 @@ const heroBlock = (compact) => {
       ${compact ? '<h1 class="hero__title">GunDraw</h1>' : `<h1 class="hero__title">${L('꿈속에<br>갇혔다.', 'Trapped<br>in a dream.')}</h1>`}
       <p class="hero__lead">${compact ? L('외계 보스 코텍스에게 진 분대가 꿈속에 갇혔습니다. 총을 뽑아 무장하고, 외계인을 물리치며 빠져나가세요.', 'Beaten by the alien boss Cortex, the squad is trapped in a dream. Pull guns, gear up and fight your way out.') : L('총을 뽑아 무장하고, 외계인을 물리치며 꿈에서 빠져나가세요.', 'Pull guns, gear up and fight your way out of the dream.')}</p>
       <div class="hero__cta">
-        <a class="btn btn--play" href="${PLAY}" rel="noopener">${L('웹에서 바로 플레이', 'Play on the web')}</a>${compact ? '' : `
+        ${gdStore()}${compact ? '' : `
         <a class="text-link" href="/games/gundraw/">${L('게임 자세히 보기 ›', 'About the game ›')}</a>`}
-        <span class="soon-badge">${L('모바일 버전 준비 중', 'Mobile version in the works')}</span>
       </div>
     </div>${vis ? '\n    ' + vis : ''}
   </div>
@@ -193,7 +198,7 @@ const featuredCard = (descHtml, cls = '', style = '') => `<a class="game-card${c
         <div class="game-card__body">
           <h3 class="game-card__title">GunDraw</h3>
           <p class="game-card__desc">${descHtml}</p>
-          <p class="tag-list"><span class="tag tag--web">${L('웹에서 플레이 가능', 'Playable on the web')}</span><span class="tag">${L('모바일 준비 중', 'Mobile in the works')}</span></p>
+          <p class="tag-list"><span class="tag tag--web">${GD_STORE ? 'Google Play' : L('Google Play 출시 예정', 'Coming to Google Play')}</span><span class="tag">Android</span></p>
           <span class="game-card__more text-link">${L('게임 자세히 보기 ›', 'About the game ›')}</span>
         </div>
       </a>`;
@@ -238,18 +243,18 @@ const gamesBlock = () => `<section class="section">
 
 const playBand = (related = '') => `<section class="section section--band play-band">
   <div class="wrap">
-    <h2 class="section__title">${L('설치 없이, 지금 브라우저에서.', 'No install. Play in your browser.')}</h2>
-    <a class="btn btn--dark btn--play" href="${PLAY}" rel="noopener">${L('GunDraw 플레이', 'Play GunDraw')}</a>
-    <p class="play-band__note">${L('웹에서 바로 플레이할 수 있습니다.', 'Runs right in the browser.')}</p>${related}
+    <h2 class="section__title">${GD_STORE ? L('Google Play에서 받으세요.', 'Get it on Google Play.') : L('Google Play 출시를 준비하고 있습니다.', 'Getting ready for Google Play.')}</h2>
+    ${gdStore('btn--dark btn--play')}
+    <p class="play-band__note">${L('GunDraw는 Android용으로 나옵니다.', 'GunDraw is made for Android.')}</p>${related}
   </div>
 </section>`;
 
 // ---------- 홈 ----------
-const GAME_DESC_KO = '외계 보스에게 져서 꿈속에 갇힌 분대. 총을 뽑아 무장하고 외계인을 물리치며 빠져나가는 슈팅 게임, GunDraw. 웹에서 바로 플레이.';
-const GAME_DESC_EN = 'GunDraw: beaten by an alien boss, your squad is trapped in a dream. Pull guns, gear up and fight your way out. Play it in the browser.';
+const GAME_DESC_KO = '외계 보스에게 져서 꿈속에 갇힌 분대. 총을 뽑아 무장하고 외계인을 물리치며 빠져나가는 슈팅 게임, GunDraw. Google Play 출시 예정.';
+const GAME_DESC_EN = 'GunDraw: beaten by an alien boss, your squad is trapped in a dream. Pull guns, gear up and fight your way out. Coming to Google Play.';
 const GAME_OG = ORIGIN + '/assets/games/gundraw/og-1200x630.jpg';
-const HOME_DESC_KO = 'JmkFamily는 AI와 함께 게임을 만드는 개인 개발자입니다. 대표 게임 GunDraw는 웹에서 바로 플레이할 수 있습니다.';
-const HOME_DESC_EN = 'JmkFamily is a solo developer making games with AI. The featured game, GunDraw, is playable in your browser.';
+const HOME_DESC_KO = 'JmkFamily는 AI와 함께 게임을 만드는 개인 개발자입니다. 대표 게임 GunDraw는 Google Play 출시를 준비하고 있습니다.';
+const HOME_DESC_EN = 'JmkFamily is a solo developer making games with AI. The featured game, GunDraw, is coming to Google Play.';
 
 const brandHero = () => {
   const vis = visual('hero', HERO_ALT);
@@ -288,13 +293,13 @@ const featuredBlock = () => `<section class="section" id="featured">
   <div class="wrap">
     <header class="section__head">
       <p class="section__eyebrow">${RP_ON ? L('대표 게임', 'Featured games') : L('대표 게임', 'Featured game')}</p>
-      <h2 class="section__title">${L('지금 해 볼 수 있는 게임', 'Playable right now')}</h2>
+      <h2 class="section__title">${L('지금 만들고 있는 게임', 'What I am making now')}</h2>
     </header>
     <div class="game-grid game-grid--featured reveal">
       ${featuredCard(L('총을 뽑아 분대를 무장하고, 외계인을 물리치며 꿈에서 빠져나가는 게임', 'Pull guns, arm your squad and fight your way out of an alien dream.'))}${RP_ON ? '\n      ' + rpCard() : ''}
     </div>
     <p class="hero__cta">
-      <a class="btn btn--play" href="${PLAY}" rel="noopener">${RP_ON ? L('GunDraw 플레이', 'Play GunDraw') : L('웹에서 바로 플레이', 'Play on the web')}</a>${RP_ON ? `
+      ${GD_STORE ? gdStore() : ''}${RP_ON ? `
       <a class="btn btn--ghost" href="${RP.play}" rel="noopener">${L('RedPill 데모 체험', 'Try the RedPill demo')}</a>${RP.full ? '\n      ' + rpFull() : ''}` : ''}
       <a class="text-link" href="/games/">${L('게임 전체 보기 ›', 'All games ›')}</a>
     </p>
@@ -400,18 +405,13 @@ function writeStoryPage(slug, { playHref, playKo, playEn }) {
 const docsJson = join(SITE, 'assets/data/docs.json');
 const extraDocs = existsSync(docsJson) ? JSON.parse(readFileSync(docsJson, 'utf8')).filter((d) => d.url !== '/privacy.html') : [];
 const related = `\n    <p class="play-band__note">${L('관련 문서', 'Related')}: <a class="text-link" href="/privacy.html">${L('개인정보처리방침', 'Privacy Policy')}</a>${extraDocs.map((d) => ` · <a class="text-link" href="${d.url}">${L(d.titleKo, d.titleEn)}</a>`).join('')}</p>`;
-const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'VideoGame', name: 'GunDraw', alternateName: '건드로우', genre: GENRE[1], gamePlatform: 'Web browser', url: ORIGIN + '/games/gundraw/', image: GAME_OG, inLanguage: ['ko', 'en'], potentialAction: { '@type': 'PlayAction', target: PLAY } });
-const noticeBlock = `<section class="section section--tight">
-  <div class="wrap wrap--narrow">
-    <p class="notice">${L('웹 버전은 개발 중인 빌드입니다. 새 버전으로 바뀌는 중이라 게임 화면과 내용이 이 페이지와 다를 수 있습니다.', 'The web version is a work-in-progress build. It is moving to a new version, so the game may not match this page yet.')}</p>
-  </div>
-</section>`;
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'VideoGame', name: 'GunDraw', alternateName: '건드로우', genre: GENRE[1], gamePlatform: 'Android', operatingSystem: 'Android', url: ORIGIN + '/games/gundraw/', image: GAME_OG, inLanguage: ['ko', 'en'], ...(GD_STORE ? { installUrl: GD_STORE } : {}) });
 write('games/gundraw/index.html', layout({
   path: '/games/gundraw/', current: 'games', titleKo: 'GunDraw — JmkFamily', titleEn: 'GunDraw — JmkFamily',
-  descKo: GAME_DESC_KO + ' 개발 중인 웹 버전입니다.', descEn: GAME_DESC_EN + ' The web version is a work in progress.', jsonld: ld, ogImage: GAME_OG,
-  body: [heroBlock(true), stepsBlock(), castBlock(), conceptBlock(), shotsBlock(), storySection('gundraw'), noticeBlock, storyBlock(), playBand(related)].filter(Boolean).join('\n\n'),
+  descKo: GAME_DESC_KO, descEn: GAME_DESC_EN, jsonld: ld, ogImage: GAME_OG,
+  body: [heroBlock(true), stepsBlock(), castBlock(), conceptBlock(), shotsBlock(), storySection('gundraw'), storyBlock(), playBand(related)].filter(Boolean).join('\n\n'),
 }));
-writeStoryPage('gundraw', { playHref: PLAY, playKo: '웹에서 바로 플레이', playEn: 'Play on the web' });
+writeStoryPage('gundraw', {}); // 안내 장이 없어 표지에 플레이 버튼을 두지 않음
 
 // ---------- RedPill 상세(켜졌을 때만 씀) ----------
 if (RP_ON) {
