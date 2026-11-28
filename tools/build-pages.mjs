@@ -264,7 +264,7 @@ const brandHero = () => {
       <img class="hero__mark" src="/assets/brand/jmkfamily-symbol.svg" alt="" width="136" height="136">
       <p class="hero__tag">JmkFamily</p>
       <h1 class="hero__title">${L('재미있는<br>게임을 만듭니다.', 'I make<br>fun games.')}</h1>
-      <p class="hero__lead">${L('JmkFamily는 AI와 함께 게임을 만드는 개인 개발자입니다. 만드는 중인 게임도 웹에 먼저 올려 바로 해 볼 수 있게 합니다.', 'JmkFamily is a solo developer who makes games with AI. Games go on the web first, so you can play them while they are still being made.')}</p>
+      <p class="hero__lead">${L('JmkFamily는 AI와 함께 게임을 만드는 개인 개발자입니다. 다듬은 게임은 모바일과 PC로 내놓습니다.', 'JmkFamily is a solo developer who makes games with AI and ships the polished ones on mobile and PC.')}</p>
       <div class="hero__cta">
         <a class="btn btn--play" href="/games/">${L('게임 보기', 'See the games')}</a>
         <a class="text-link" href="/contact/">${L('문의하기 ›', 'Contact ›')}</a>
@@ -282,7 +282,7 @@ const aboutBlock = () => `<section class="section section--alt">
       <p class="section__lead">${L('기획, 아트, 개발, 테스트에 AI 에이전트와 AI 이미지 생성을 씁니다. 무엇을 만들고 무엇을 내놓을지는 개발자가 정합니다. 만드는 과정은 개발 로그로 공개합니다.', 'AI agents and AI image generation help with design, art, code and testing. The developer decides what to make and what ships. The process is shared in the dev log.')}</p>
     </header>
     <div class="steps">
-      ${step(1, '웹에서 먼저', 'On the web first', '설치 없이 브라우저에서 바로 해 볼 수 있게 올립니다.', 'Games go up in the browser first, so you can try them without installing anything.')}
+      ${step(1, '웹에서 먼저 시험', 'Tested on the web first', '만드는 중인 게임은 웹에서 먼저 시험합니다. 다듬은 뒤에는 모바일 앱이나 PC 게임으로 냅니다.', 'Games in progress are tried out on the web first. Once polished, they ship as mobile apps or PC games.')}
       ${step(2, '만드는 중에도 공개', 'Open while in progress', '완성 전 빌드도 개발 중이라고 밝히고 올립니다.', 'Unfinished builds go up too, marked as work in progress.')}
       ${step(3, '문의는 운영자에게', 'Questions go to the operator', '이메일로 받아 운영자가 읽고 답합니다.', 'Email goes to the operator, who reads and answers it.')}
     </div>
