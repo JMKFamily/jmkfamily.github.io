@@ -61,6 +61,8 @@ const CONCEPT = {
 const SLOTS = {
   hero: { main: { base: 'hero', widths: [1000, 640], w: 1000, h: 1250, sizes: '(max-width: 1199px) 46vw, 540px' }, narrow: { base: 'hero-sq', widths: [768, 480], max: 899, sizes: '(max-width: 600px) 92vw, 560px' }, high: true },
   story: { main: { base: 'story', widths: [1024, 768, 480], w: 1024, h: 683, sizes: '(max-width: 899px) 92vw, 520px' } },
+  // 2026-12-04 GunDraw 히어로 배너(gamehub 9e398c114 scene-1-hero-banner.png, 3168×1258): 600 이상은 원본 비율 그대로, 폰은 4인이 들어가게 4:3으로 자른 banner-m
+  banner: { main: { base: 'banner', widths: [1600, 960], w: 1600, h: 635, sizes: '(max-width: 1199px) 92vw, 1080px' }, narrow: { base: 'banner-m', widths: [900, 600], max: 599, sizes: '92vw' }, high: true },
   card: { main: { base: 'card', widths: [1280, 960, 480], w: 1280, h: 720, sizes: '(max-width: 899px) 92vw, 880px' } },
 };
 const has = (rel) => existsSync(join(SITE, 'assets/games/gundraw/art', rel));
@@ -77,11 +79,11 @@ function visual(slot, { alt = '', altEn = '', cls = '', zoom = false } = {}) {
 }
 
 // ---------- 공통 조각 ----------
-const HERO_ALT = { zoom: true, alt: '몰려드는 외계 생물 앞에서 총을 쏘는 미래 전투복 차림의 용병 네 명', altEn: 'Four mercenaries in future combat suits firing into a swarm of aliens' };
+const HERO_ALT = { zoom: true, alt: '밤의 기지에서 몰려드는 외계 벌레 떼를 향해 총을 쏘는 요원 네 명', altEn: 'Four agents firing at a swarm of alien bugs at a base at night' };
 const GENRE = ['외계인 슈팅', 'Alien shooter'];
 const heroBlock = (compact) => {
-  const vis = visual('hero', HERO_ALT);
-  return `<section class="hero${compact ? ' hero--compact' : ''}${vis ? ' hero--has-visual' : ''}">
+  const vis = visual('banner', HERO_ALT);
+  return `<section class="hero${compact ? ' hero--compact' : ''}${vis ? ' hero--banner' : ''}">
   <div class="wrap hero__in">
     <div class="hero__copy">
       <p class="hero__tag">${compact ? L(...GENRE) : L('GunDraw · ' + GENRE[0], 'GunDraw · ' + GENRE[1])}</p>
@@ -275,8 +277,8 @@ const HOME_DESC_KO = 'JmkFamily는 AI와 함께 게임을 만드는 개인 개�
 const HOME_DESC_EN = 'JmkFamily is a solo developer making games with AI. The featured game, GunDraw, is coming to Google Play.';
 
 const brandHero = () => {
-  const vis = visual('hero', HERO_ALT);
-  return `<section class="hero${vis ? ' hero--has-visual' : ''}">
+  const vis = visual('banner', HERO_ALT);
+  return `<section class="hero${vis ? ' hero--banner' : ''}">
   <div class="wrap hero__in">
     <div class="hero__copy">
       <img class="hero__mark" src="/assets/brand/jmkfamily-symbol.svg" alt="" width="136" height="136">
