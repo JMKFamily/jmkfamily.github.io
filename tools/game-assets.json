@@ -241,7 +241,8 @@
   {
    "slug": "gundraw",
    "src": "projects/gundraw/Docs/lore-writer/2026-11-28-screenplay-public.md",
-   "ref": "origin/main"
+   "ref": "origin/main",
+   "off": "2026-12-04 요청자: 옛 꿈 설정 원고라 내림. 다시 켜려면 이 off를 지우고 node tools/sync-stories.mjs --only gundraw --ref <새 원고 커밋>"
   },
   {
    "slug": "redpill",

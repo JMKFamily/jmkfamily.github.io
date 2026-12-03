@@ -22,12 +22,12 @@ const gdStore = (cls = 'btn--play') => GD_STORE
   ? `<a class="btn ${cls}" href="${GD_STORE}" rel="noopener">${L('Google Play에서 받기 ↗', 'Get it on Google Play ↗')}</a>`
   : `<span class="store-soon">${L('Google Play 출시 예정', 'Coming to Google Play')}</span>`;
 
-// 캐릭터 구역 데이터: 비어 있으면 구역을 출력하지 않습니다. 항목 { id, ko, en, lineKo, lineEn }. 원본: gamehub projects/gundraw/assets/v07/web/characters.json
+// 캐릭터 구역 데이터: 비어 있으면 구역을 출력하지 않습니다. 항목 { id, ko, en, lineKo, lineEn }. 2026-12-04 요청자 지시로 전투 역할·성격 위주 한 줄로 바꿈("미소녀 언급은 빼세요. 외계인의 습격을 막는겁니다.")
 const CAST = [
-  { id: 'somi', ko: '소미', en: 'Somi', lineKo: '속을 알 수 없는 눈빛으로 분대원을 먼저 챙기는 사람', lineEn: 'Hard to read, yet always the first to look after her squad.' },
-  { id: 'daon', ko: '다온', en: 'Daon', lineKo: '위험 앞에서도 웃으며 적을 도발하는 해결사', lineEn: 'She smirks at danger and dares the enemy to fire first.' },
-  { id: 'bori', ko: '보리', en: 'Bori', lineKo: '작은 몸으로 겁 없이 가장 먼저 뛰어드는 돌격수', lineEn: 'Small, bright and fearless, she is first through the breach.' },
-  { id: 'ari', ko: '아리', en: 'Ari', lineKo: '느긋하게 늘어져 있다가 농담 한마디로 판을 뒤집는 기술병', lineEn: 'Lazy and quick with a joke, yet she always gets the rig running.' },
+  { id: 'somi', ko: '소미', en: 'Somi', lineKo: '속을 알 수 없는 냉정한 저격수', lineEn: 'A cool, unreadable sniper.' },
+  { id: 'daon', ko: '다온', en: 'Daon', lineKo: '무심한 얼굴로 맨 앞에 서는 산탄총 전위', lineEn: 'A shotgun vanguard who holds the front without a flicker.' },
+  { id: 'bori', ko: '보리', en: 'Bori', lineKo: '전장도 무대처럼 누비는 기관단총 사수', lineEn: 'An SMG gunner who works the battlefield like a stage.' },
+  { id: 'ari', ko: '아리', en: 'Ari', lineKo: '늘 졸린 눈으로 방아쇠를 당기는 권총 사수', lineEn: 'A pistol gunner who always looks half asleep.' },
 ];
 // 컨셉아트: 캐릭터 → 그림 목록. 개수는 자유(1장이든 여러 장이든 목록에 넣은 만큼 나옴). 2026-12-04 요청자: 3장 고정 없앰.
 // 항목 { f: 파일 이름 앞부분, ko, en: alt·확대 설명, w, h: 원본 크기(생략하면 900×1200 = 3:4) }
@@ -75,8 +75,8 @@ const heroBlock = (compact) => {
   <div class="wrap hero__in">
     <div class="hero__copy">
       <p class="hero__tag">${compact ? L(...GENRE) : L('GunDraw · ' + GENRE[0], 'GunDraw · ' + GENRE[1])}</p>
-      ${compact ? '<h1 class="hero__title">GunDraw</h1>' : `<h1 class="hero__title">${L('꿈속에<br>갇혔다.', 'Trapped<br>in a dream.')}</h1>`}
-      <p class="hero__lead">${compact ? L('외계 보스 코텍스에게 진 분대가 꿈속에 갇혔습니다. 총을 뽑아 무장하고, 외계인을 물리치며 빠져나가세요.', 'Beaten by the alien boss Cortex, the squad is trapped in a dream. Pull guns, gear up and fight your way out.') : L('총을 뽑아 무장하고, 외계인을 물리치며 꿈에서 빠져나가세요.', 'Pull guns, gear up and fight your way out of the dream.')}</p>
+      ${compact ? '<h1 class="hero__title">GunDraw</h1>' : `<h1 class="hero__title">${L('외계인의<br>습격을 막아라.', 'Hold off<br>the alien swarm.')}</h1>`}
+      <p class="hero__lead">${compact ? L('외계인의 습격을 막아 내는 분대 슈팅 게임입니다. 총을 뽑아 분대를 무장하고, 몰려오는 외계인 무리를 막아 내세요.', 'A squad shooter about stopping an alien invasion. Pull guns, arm your squad and hold back the alien horde.') : L('총을 뽑아 분대를 무장하고, 몰려오는 외계인 무리를 막아 내세요.', 'Pull guns, arm your squad and hold back the alien horde.')}</p>
       <div class="hero__cta">
         ${gdStore()}${compact ? '' : `
         <a class="text-link" href="/games/gundraw/">${L('게임 자세히 보기 ›', 'About the game ›')}</a>`}
@@ -98,10 +98,9 @@ const stepsBlock = () => {
       <h2 class="section__title">${L('게임 소개', 'How it plays')}</h2>
     </header>
     <div class="steps">
-      ${step(1, '나아간다', 'Push on', '외계인을 물리치며 꿈속 스테이지를 하나씩 넘습니다.', 'Beat the aliens and clear the dream one stage at a time.')}
-      ${step(2, '뽑는다', 'Pull', '뽑기로 얻은 총을 분대원에게 장착합니다. 같은 총을 또 얻으면 그 총이 강해집니다.', 'Pull guns and hand them to your squad. Land the same gun again and it gets stronger.')}
-      ${step(3, '찾는다', 'Find', '추락한 비행선에서 흩어진 분대원을 찾으면 분대에 다시 합류합니다.', 'Find scattered squadmates in crashed ships and bring them back.')}
-      ${step(4, '다이브한다', 'Dive', '더 깊은 꿈으로 다이브하면 외계인이 강해지는 만큼 보상도 커집니다.', 'Dive deeper into the dream. Tougher aliens, bigger rewards.')}
+      ${step(1, '막아 낸다', 'Hold the line', '몰려오는 외계인 무리를 막아 내며 스테이지를 하나씩 넘습니다.', 'Hold back the alien horde and clear stage after stage.')}
+      ${step(2, '동료와 총', 'Allies and guns', '새 동료를 만나 분대에 초대하고, 슬롯을 돌려 분대원마다 총을 뽑습니다. 같은 등급이나 같은 종류의 총을 맞추면 분대 전체가 강해집니다.', 'Meet new allies and invite them to your squad, then spin the slots to arm each member. Match grades or gun types to power up the whole squad.')}
+      ${step(3, '강해진다', 'Power up', '분대원과 총을 키워 더 센 외계인 무리에 맞섭니다.', 'Level up your squad and guns to take on tougher waves.')}
     </div>
   </div>
 </section>`;
@@ -258,8 +257,8 @@ const playBand = (related = '') => `<section class="section section--band play-b
 </section>`;
 
 // ---------- 홈 ----------
-const GAME_DESC_KO = '외계 보스에게 져서 꿈속에 갇힌 분대. 총을 뽑아 무장하고 외계인을 물리치며 빠져나가는 슈팅 게임, GunDraw. Google Play 출시 예정.';
-const GAME_DESC_EN = 'GunDraw: beaten by an alien boss, your squad is trapped in a dream. Pull guns, gear up and fight your way out. Coming to Google Play.';
+const GAME_DESC_KO = '외계인의 습격을 막아 내는 분대 슈팅 게임, GunDraw. 총을 뽑아 분대를 무장하고 몰려오는 외계인 무리를 막아 내세요. Google Play 출시 예정.';
+const GAME_DESC_EN = 'GunDraw is a squad shooter about stopping an alien invasion. Pull guns, arm your squad and hold back the alien horde. Coming to Google Play.';
 const GAME_OG = ORIGIN + '/assets/games/gundraw/og-1200x630.jpg';
 const HOME_DESC_KO = 'JmkFamily는 AI와 함께 게임을 만드는 개인 개발자입니다. 대표 게임 GunDraw는 Google Play 출시를 준비하고 있습니다.';
 const HOME_DESC_EN = 'JmkFamily is a solo developer making games with AI. The featured game, GunDraw, is coming to Google Play.';
@@ -304,7 +303,7 @@ const featuredBlock = () => `<section class="section" id="featured">
       <h2 class="section__title">${L('지금 만들고 있는 게임', 'What I am making now')}</h2>
     </header>
     <div class="game-grid game-grid--featured reveal">
-      ${featuredCard(L('총을 뽑아 분대를 무장하고, 외계인을 물리치며 꿈에서 빠져나가는 게임', 'Pull guns, arm your squad and fight your way out of an alien dream.'))}${RP_ON ? '\n      ' + rpCard() : ''}
+      ${featuredCard(L('총을 뽑아 분대를 무장하고, 몰려오는 외계인 무리를 막아 내는 게임', 'Pull guns, arm your squad and hold back the alien horde.'))}${RP_ON ? '\n      ' + rpCard() : ''}
     </div>
     <p class="hero__cta">
       ${GD_STORE ? gdStore() : ''}${RP_ON ? `

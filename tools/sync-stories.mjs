@@ -26,6 +26,7 @@ const sources = existsSync(srcFile) ? JSON.parse(readFileSync(srcFile, 'utf8')) 
 let changed = 0, fail = 0;
 for (const st of cfg.stories || []) {
   if (only && only !== st.slug) continue;
+  if (st.off && !val('--ref')) { console.log(`${st.slug}: 꺼 둠(${st.off})`); continue; } // 꺼 둔 원고는 --ref로 새 커밋을 줄 때만 받음
   const ref = val('--ref') || st.ref || 'origin/main';
   let commit, md;
   try { commit = git('rev-parse', '--short=8', ref + '^{commit}').trim(); md = git('show', `${commit}:${st.src}`); }
