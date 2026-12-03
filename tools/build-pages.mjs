@@ -33,27 +33,14 @@ const CAST = [
 // 항목 { f: 파일 이름 앞부분, ko, en: alt·확대 설명, w, h: 원본 크기(생략하면 900×1200 = 3:4) }
 // 파일: assets/games/gundraw/art/<f>-900.webp(필수)·<f>-450.webp. 파일이 없는 항목은 건너뛰고, 그림이 하나도 없는 캐릭터는 탭에서 뺍니다.
 // 배치: 폰은 1장이면 가운데 한 장, 2장 이상이면 가로로 넘김(다음 그림이 살짝 보임). 900부터 1~4장은 한 줄, 5장 이상은 3열로 줄바꿈.
-const CONCEPT = {
-  somi: [
-    { f: 'concept-somi-1', ko: '복도에 정면으로 선 전투복 차림의 소미', en: 'Somi in her combat suit, standing in a corridor' },
-    { f: 'concept-somi-2', ko: '휴게실 소파에서 커피를 든 니트 차림의 소미', en: 'Somi off duty in a knit sweater, holding a coffee on the lounge sofa' },
-    { f: 'concept-somi-3', ko: '도시 야경이 보이는 옥상에서 뒤돌아보는 소미', en: 'Somi glancing back on a rooftop above the city at night' },
-  ],
+const CONCEPT = { // 2026-12-04 새 확정본(gamehub bd739444c concept-v2/final). 전신 1장, 다온만 전신+클로즈업 2장
+  somi: [{ f: 'concept-somi-1', w: 1216, h: 2400, ko: '흰 코트에 보라색 전투복 차림으로 장갑 낀 손을 귀에 댄 소미', en: 'Somi in a purple combat suit and white coat, a gloved hand at her ear' }],
   daon: [
-    { f: 'concept-daon-1', ko: '복도 벽에 기대 팔짱을 낀 다온', en: 'Daon leaning on a corridor wall, arms crossed' },
-    { f: 'concept-daon-2', ko: '휴게실 바 의자에 다리를 꼬고 앉은 원피스 차림의 다온', en: 'Daon in a fitted dress, legs crossed on a lounge bar stool' },
-    { f: 'concept-daon-3', ko: '실크 슬립 차림으로 침대에 팔꿈치를 괴고 누운 다온', en: 'Daon in a silk slip, propped on one elbow on the bed' },
+    { f: 'concept-daon-1', w: 1190, h: 2400, ko: '등이 파인 검은 드레스 차림으로 뒤돌아 선 다온', en: 'Daon seen from behind in a backless black dress' },
+    { f: 'concept-daon-2', w: 1792, h: 2400, ko: '어깨 너머로 옆얼굴을 보이는 다온', en: 'Daon glancing back over her shoulder' },
   ],
-  bori: [
-    { f: 'concept-bori-1', ko: '총을 들고 복도를 뛰어오르는 보리', en: 'Bori leaping down a corridor, rifle in hand' },
-    { f: 'concept-bori-2', ko: '거리에서 풍선껌을 불며 브이를 하는 후드 차림의 보리', en: 'Bori in a hoodie on the street, blowing a bubble and flashing a V' },
-    { f: 'concept-bori-3', ko: '쪼그려 앉아 총을 끌어안은 보리', en: 'Bori crouching with her rifle hugged close' },
-  ],
-  ari: [
-    { f: 'concept-ari-1', ko: '정비고 작업대 앞에서 공구를 든 아리', en: 'Ari holding a tool at the repair-bay workbench' },
-    { f: 'concept-ari-2', ko: '부품이 널린 책상에 엎드려 잠든 아리', en: 'Ari asleep face-down on a desk covered in parts' },
-    { f: 'concept-ari-3', ko: '벽에 기대 홀로그램 큐브를 띄우고 손을 흔드는 아리', en: 'Ari leaning on a wall, waving with a hologram cube in hand' },
-  ],
+  bori: [{ f: 'concept-bori-1', w: 1084, h: 2400, ko: '프릴 상의와 데님 반바지 차림으로 돌아보는 보리', en: 'Bori in a frilled top and denim shorts, looking back' }],
+  ari: [{ f: 'concept-ari-1', w: 1200, h: 2400, ko: '카키색 재킷을 걸치고 하품하며 눈을 비비는 아리', en: 'Ari in a khaki jacket, yawning and rubbing her eye' }],
 };
 
 // ---------- 그림 자리 (plan-v2 6.2): 파일이 있으면 출력, 없으면 빈 문자열 ----------

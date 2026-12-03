@@ -248,5 +248,53 @@
    "src": "projects/redpill/Docs/lore-writer/2026-11-28-screenplay-public.md",
    "ref": "origin/main"
   }
- ]
+ ],
+ "conceptArt": {
+  "_설명": "GunDraw 컨셉아트·캐릭터 카드. node tools/sync-concept-art.mjs [--ref <커밋>]로 갱신. 화면 구성은 build-pages.mjs의 CONCEPT·CAST",
+  "ref": "bd739444c",
+  "dir": "projects/gundraw/assets/v10/concept-v2/final",
+  "items": [
+   {
+    "src": "somi-full.png",
+    "dest": "concept-somi-1"
+   },
+   {
+    "src": "daon-full.png",
+    "dest": "concept-daon-1"
+   },
+   {
+    "src": "bori-full.png",
+    "dest": "concept-bori-1"
+   },
+   {
+    "src": "ari-full.png",
+    "dest": "concept-ari-1"
+   },
+   {
+    "src": "daon-closeup.png",
+    "dest": "concept-daon-2"
+   },
+   {
+    "src": "somi-full.png",
+    "dest": "cast-somi",
+    "crop": "top-3x4"
+   },
+   {
+    "src": "daon-full.png",
+    "dest": "cast-daon",
+    "crop": "top-3x4"
+   },
+   {
+    "src": "bori-full.png",
+    "dest": "cast-bori",
+    "crop": "top-3x4"
+   },
+   {
+    "src": "ari-full.png",
+    "dest": "cast-ari",
+    "crop": "top-3x4"
+   }
+  ],
+  "synced": "bd739444c"
+ }
 }
