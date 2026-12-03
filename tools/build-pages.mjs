@@ -61,7 +61,8 @@ const CONCEPT = {
 const SLOTS = {
   hero: { main: { base: 'hero', widths: [1000, 640], w: 1000, h: 1250, sizes: '(max-width: 1199px) 46vw, 540px' }, narrow: { base: 'hero-sq', widths: [768, 480], max: 899, sizes: '(max-width: 600px) 92vw, 560px' }, high: true },
   story: { main: { base: 'story', widths: [1024, 768, 480], w: 1024, h: 683, sizes: '(max-width: 899px) 92vw, 520px' } },
-  // 2026-12-04 GunDraw 히어로 배너(gamehub 9e398c114 scene-1-hero-banner.png, 3168×1258): 600 이상은 원본 비율 그대로, 폰은 4인이 들어가게 4:3으로 자른 banner-m
+  // 2026-12-04 GunDraw 히어로 배너(gamehub 9e398c114 scene-1-hero-banner.png, 3168×1258): 600 이상은 원본 비율 그대로.
+  //   폰(599 이하)은 세로 분대 전투 포스터(7927e82f9 scene-2-squad-battle.png 1852×2304)를 4:5로 쓴 banner-m
   banner: { main: { base: 'banner', widths: [1600, 960], w: 1600, h: 635, sizes: '(max-width: 1199px) 92vw, 1080px' }, narrow: { base: 'banner-m', widths: [900, 600], max: 599, sizes: '92vw' }, high: true },
   card: { main: { base: 'card', widths: [1280, 960, 480], w: 1280, h: 720, sizes: '(max-width: 899px) 92vw, 880px' } },
 };
@@ -195,7 +196,7 @@ const shotsBlock = () => {
 
 // 개발 이야기: 허브·개발실 링크가 둘 다 꺼지면 구역은 숨김 상태 그대로(site.js가 하나라도 켜지면 표시)
 const storyBlock = ({ home = false } = {}) => {
-  const vis = visual('story', { alt: '작전실 홀로그램 테이블 둘레에서 장비를 정비하는 분대원 네 명', altEn: 'The four-member squad tuning gear around a holographic table in the ops room', cls: ' reveal', zoom: true });
+  const vis = visual('story', { alt: '작전실 홀로그램 테이블에 모여 작전을 짜는 요원 네 명', altEn: 'The four agents planning around a holographic table in the ops room', cls: ' reveal', zoom: true });
   return `<section class="section section--alt story${vis ? ' story--has-visual' : ''}" data-js="story" hidden>
   <div class="wrap story__in">
     <div class="story__copy">
