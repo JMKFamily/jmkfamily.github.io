@@ -29,13 +29,31 @@ const CAST = [
   { id: 'bori', ko: '보리', en: 'Bori', lineKo: '작은 몸으로 겁 없이 가장 먼저 뛰어드는 돌격수', lineEn: 'Small, bright and fearless, she is first through the breach.' },
   { id: 'ari', ko: '아리', en: 'Ari', lineKo: '느긋하게 늘어져 있다가 농담 한마디로 판을 뒤집는 기술병', lineEn: 'Lazy and quick with a joke, yet she always gets the rig running.' },
 ];
-// 컨셉아트(캐릭터별 3컷 배리에이션): 파일 concept-<id>-<1..3>-<900|450>.webp. 파일이 있는 컷만, 1컷이라도 있는 캐릭터만 출력.
-// alt는 여기 적은 것을 쓰고, 없으면 "<이름> 컨셉아트 n"으로 씁니다. [KO, EN]
-const CONCEPT_ALT = {
-  somi: [['복도에 정면으로 선 전투복 차림의 소미', 'Somi in her combat suit, standing in a corridor'], ['휴게실 소파에서 커피를 든 니트 차림의 소미', 'Somi off duty in a knit sweater, holding a coffee on the lounge sofa'], ['도시 야경이 보이는 옥상에서 뒤돌아보는 소미', 'Somi glancing back on a rooftop above the city at night']],
-  daon: [['복도 벽에 기대 팔짱을 낀 다온', 'Daon leaning on a corridor wall, arms crossed'], ['휴게실 바 의자에 다리를 꼬고 앉은 원피스 차림의 다온', 'Daon in a fitted dress, legs crossed on a lounge bar stool'], ['실크 슬립 차림으로 침대에 팔꿈치를 괴고 누운 다온', 'Daon in a silk slip, propped on one elbow on the bed']],
-  bori: [['총을 들고 복도를 뛰어오르는 보리', 'Bori leaping down a corridor, rifle in hand'], ['거리에서 풍선껌을 불며 브이를 하는 후드 차림의 보리', 'Bori in a hoodie on the street, blowing a bubble and flashing a V'], ['쪼그려 앉아 총을 끌어안은 보리', 'Bori crouching with her rifle hugged close']],
-  ari: [['정비고 작업대 앞에서 공구를 든 아리', 'Ari holding a tool at the repair-bay workbench'], ['부품이 널린 책상에 엎드려 잠든 아리', 'Ari asleep face-down on a desk covered in parts'], ['벽에 기대 홀로그램 큐브를 띄우고 손을 흔드는 아리', 'Ari leaning on a wall, waving with a hologram cube in hand']],
+// 컨셉아트: 캐릭터 → 그림 목록. 개수는 자유(1장이든 여러 장이든 목록에 넣은 만큼 나옴). 2026-12-04 요청자: 3장 고정 없앰.
+// 항목 { f: 파일 이름 앞부분, ko, en: alt·확대 설명, w, h: 원본 크기(생략하면 900×1200 = 3:4) }
+// 파일: assets/games/gundraw/art/<f>-900.webp(필수)·<f>-450.webp. 파일이 없는 항목은 건너뛰고, 그림이 하나도 없는 캐릭터는 탭에서 뺍니다.
+// 배치: 폰은 1장이면 가운데 한 장, 2장 이상이면 가로로 넘김(다음 그림이 살짝 보임). 900부터 1~4장은 한 줄, 5장 이상은 3열로 줄바꿈.
+const CONCEPT = {
+  somi: [
+    { f: 'concept-somi-1', ko: '복도에 정면으로 선 전투복 차림의 소미', en: 'Somi in her combat suit, standing in a corridor' },
+    { f: 'concept-somi-2', ko: '휴게실 소파에서 커피를 든 니트 차림의 소미', en: 'Somi off duty in a knit sweater, holding a coffee on the lounge sofa' },
+    { f: 'concept-somi-3', ko: '도시 야경이 보이는 옥상에서 뒤돌아보는 소미', en: 'Somi glancing back on a rooftop above the city at night' },
+  ],
+  daon: [
+    { f: 'concept-daon-1', ko: '복도 벽에 기대 팔짱을 낀 다온', en: 'Daon leaning on a corridor wall, arms crossed' },
+    { f: 'concept-daon-2', ko: '휴게실 바 의자에 다리를 꼬고 앉은 원피스 차림의 다온', en: 'Daon in a fitted dress, legs crossed on a lounge bar stool' },
+    { f: 'concept-daon-3', ko: '실크 슬립 차림으로 침대에 팔꿈치를 괴고 누운 다온', en: 'Daon in a silk slip, propped on one elbow on the bed' },
+  ],
+  bori: [
+    { f: 'concept-bori-1', ko: '총을 들고 복도를 뛰어오르는 보리', en: 'Bori leaping down a corridor, rifle in hand' },
+    { f: 'concept-bori-2', ko: '거리에서 풍선껌을 불며 브이를 하는 후드 차림의 보리', en: 'Bori in a hoodie on the street, blowing a bubble and flashing a V' },
+    { f: 'concept-bori-3', ko: '쪼그려 앉아 총을 끌어안은 보리', en: 'Bori crouching with her rifle hugged close' },
+  ],
+  ari: [
+    { f: 'concept-ari-1', ko: '정비고 작업대 앞에서 공구를 든 아리', en: 'Ari holding a tool at the repair-bay workbench' },
+    { f: 'concept-ari-2', ko: '부품이 널린 책상에 엎드려 잠든 아리', en: 'Ari asleep face-down on a desk covered in parts' },
+    { f: 'concept-ari-3', ko: '벽에 기대 홀로그램 큐브를 띄우고 손을 흔드는 아리', en: 'Ari leaning on a wall, waving with a hologram cube in hand' },
+  ],
 };
 
 // ---------- 그림 자리 (plan-v2 6.2): 파일이 있으면 출력, 없으면 빈 문자열 ----------
@@ -120,21 +138,21 @@ const castBlock = () => {
 </section>`;
 };
 
-// 컨셉아트: 캐릭터 탭 + 3컷. JS 없으면 캐릭터별로 차례로 모두 보임. 폰은 가로로 넘기고 900부터 3열
+// 컨셉아트: 캐릭터 탭 + 그림 n장(CONCEPT 목록). JS 없으면 캐릭터별로 차례로 모두 보임
 const conceptBlock = () => {
-  const list = CAST.map((c) => ({ ...c, cuts: [1, 2, 3].filter((n) => has(`concept-${c.id}-${n}-900.webp`)) })).filter((c) => c.cuts.length);
+  const list = CAST.map((c) => ({ ...c, cuts: (CONCEPT[c.id] || []).filter((a) => has(`${a.f}-900.webp`)) })).filter((c) => c.cuts.length);
   if (!list.length) return '';
   const tabs = list.length > 1;
-  const cut = (c, n) => {
-    const [ko, en] = (CONCEPT_ALT[c.id] || [])[n - 1] || [`${c.ko} 아트 ${n}`, `${c.en} art ${n}`];
-    const ws = [900, 450].filter((w) => has(`concept-${c.id}-${n}-${w}.webp`));
-    return `<figure class="cast__art concept__cut"${zoomAttr(`concept-${c.id}`, ko, en)}>${img(`${ART}/concept-${c.id}-${n}-${ws[0]}.webp`, 900, 1200, { alt: ko, altEn: en, srcset: ws.map((w) => `${ART}/concept-${c.id}-${n}-${w}.webp ${w}w`).join(', '), sizes: '(max-width: 599px) 72vw, (max-width: 899px) 44vw, 340px' })}</figure>`;
+  const cut = (c, a, solo) => {
+    const w = a.w || 900, h = a.h || 1200, ratio = w * 4 === h * 3 ? '' : ` style="aspect-ratio: ${w} / ${h}"`;
+    const ws = [900, 450].filter((x) => has(`${a.f}-${x}.webp`));
+    return `<figure class="cast__art concept__cut"${ratio}${zoomAttr(`concept-${c.id}`, a.ko, a.en)}>${img(`${ART}/${a.f}-${ws[0]}.webp`, w, h, { alt: a.ko, altEn: a.en, srcset: ws.map((x) => `${ART}/${a.f}-${x}.webp ${x}w`).join(', '), sizes: solo ? '(max-width: 599px) 86vw, 400px' : '(max-width: 599px) 72vw, (max-width: 899px) 44vw, 340px' })}</figure>`;
   };
   const tab = (c, i) => `<button type="button" class="concept__tab" role="tab" id="concept-tab-${c.id}" aria-controls="concept-${c.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span class="concept__face"><img src="${ART}/cast-${c.id}-450.webp" alt="" width="450" height="600" loading="lazy" decoding="async"></span><span>${L(c.ko, c.en)}</span></button>`;
   const panel = (c) => `<div class="concept__panel"${tabs ? ` role="tabpanel" id="concept-${c.id}" aria-labelledby="concept-tab-${c.id}"` : ''}>
         <h3 class="concept__name">${L(c.ko, c.en)}</h3>
-        <div class="concept__row" tabindex="0" aria-label="${c.ko} 아트" data-en-label="${c.en} art">
-          ${c.cuts.map((n) => cut(c, n)).join('\n          ')}
+        <div class="concept__row" data-n="${Math.min(c.cuts.length, 5)}"${c.cuts.length > 1 ? ` tabindex="0" aria-label="${c.ko} 아트 ${c.cuts.length}장" data-en-label="${c.en} art, ${c.cuts.length} images"` : ''}>
+          ${c.cuts.map((a) => cut(c, a, c.cuts.length === 1)).join('\n          ')}
         </div>
       </div>`;
   return `<section class="section section--alt concept" id="concept-art">
