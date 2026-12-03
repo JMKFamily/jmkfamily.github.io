@@ -233,6 +233,10 @@ html:not([data-lang="en"]) body:not(.is-bilingual) [data-l="en"] { display: none
 .visual--hero img { object-position: 50% 20%; }
 .visual--story { aspect-ratio: 4 / 3; }
 .visual--card { aspect-ratio: 16 / 9; border-radius: 0; }
+/* GunDraw 히어로 배너: 글 아래 전체 폭. 폰은 4:3(banner-m), 600부터 원본 비율 */
+.visual--banner { aspect-ratio: 4 / 3; }
+.hero.hero--banner .visual { max-width: none; }
+@media (min-width: 600px) { .visual--banner { aspect-ratio: 1600 / 635; } }
 @media (min-width: 900px) {
   .visual--hero { aspect-ratio: 4 / 5; }
   .visual--story { aspect-ratio: 3 / 2; }
