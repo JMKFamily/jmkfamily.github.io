@@ -26,8 +26,8 @@ const gdStore = (cls = 'btn--play') => GD_STORE
 const CAST = [
   { id: 'somi', ko: '소미', en: 'Somi', lineKo: '속을 알 수 없는 냉정한 저격수', lineEn: 'A cool, unreadable sniper.' },
   { id: 'daon', ko: '다온', en: 'Daon', lineKo: '무심한 얼굴로 맨 앞에 서는 산탄총 전위', lineEn: 'A shotgun vanguard who holds the front without a flicker.' },
-  { id: 'bori', ko: '보리', en: 'Bori', lineKo: '전장도 무대처럼 누비는 기관단총 사수', lineEn: 'An SMG gunner who works the battlefield like a stage.' },
-  { id: 'ari', ko: '아리', en: 'Ari', lineKo: '늘 졸린 눈으로 방아쇠를 당기는 권총 사수', lineEn: 'A pistol gunner who always looks half asleep.' },
+  { id: 'bori', ko: '보리', en: 'Bori', lineKo: '전장도 무대처럼 누비는 두 손 리볼버 사수', lineEn: 'A dual-revolver gunner who works the battlefield like a stage.' },
+  { id: 'ari', ko: '아리', en: 'Ari', lineKo: '늘 졸린 눈으로 방아쇠를 당기는 한 손 리볼버 사수', lineEn: 'A one-handed revolver gunner who always looks half asleep.' },
 ];
 // 컨셉아트: 캐릭터 → 그림 목록. 개수는 자유(1장이든 여러 장이든 목록에 넣은 만큼 나옴). 2026-12-04 요청자: 3장 고정 없앰.
 // 항목 { f: 파일 이름 앞부분, ko, en: alt·확대 설명, w, h: 원본 크기(생략하면 900×1200 = 3:4) }
@@ -99,7 +99,7 @@ const stepsBlock = () => {
     </header>
     <div class="steps">
       ${step(1, '막아 낸다', 'Hold the line', '몰려오는 외계인 무리를 막아 내며 스테이지를 하나씩 넘습니다.', 'Hold back the alien horde and clear stage after stage.')}
-      ${step(2, '동료와 총', 'Allies and guns', '새 동료를 만나 분대에 초대하고, 슬롯을 돌려 분대원마다 총을 뽑습니다. 같은 등급이나 같은 종류의 총을 맞추면 분대 전체가 강해집니다.', 'Meet new allies and invite them to your squad, then spin the slots to arm each member. Match grades or gun types to power up the whole squad.')}
+      ${step(2, '동료와 총', 'Allies and guns', '새 동료를 만나 분대에 초대하고, 슬롯을 돌려 분대원마다 총의 등급을 뽑습니다. 같은 등급을 맞추면 분대 전체가 강해집니다.', 'Meet new allies and invite them to your squad, then spin the slots to roll each member’s gun grade. Match grades to power up the whole squad.')}
       ${step(3, '강해진다', 'Power up', '분대원과 총을 키워 더 센 외계인 무리에 맞섭니다.', 'Level up your squad and guns to take on tougher waves.')}
     </div>
   </div>
