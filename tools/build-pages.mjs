@@ -24,10 +24,10 @@ const gdStore = (cls = 'btn--play') => GD_STORE
 
 // 캐릭터 구역 데이터: 비어 있으면 구역을 출력하지 않습니다. 항목 { id, ko, en, lineKo, lineEn }. 2026-12-04 요청자 지시로 전투 역할·성격 위주 한 줄로 바꿈("미소녀 언급은 빼세요. 외계인의 습격을 막는겁니다.")
 const CAST = [
-  { id: 'somi', ko: '소미', en: 'Somi', lineKo: '속을 알 수 없는 냉정한 저격수', lineEn: 'A cool, unreadable sniper.' },
+  { id: 'somi', ko: '소미', en: 'Somi', lineKo: '속을 알 수 없는 냉정한 돌격소총 사수', lineEn: 'A cool, unreadable assault rifle gunner.' },
   { id: 'daon', ko: '다온', en: 'Daon', lineKo: '무심한 얼굴로 맨 앞에 서는 산탄총 전위', lineEn: 'A shotgun vanguard who holds the front without a flicker.' },
-  { id: 'bori', ko: '보리', en: 'Bori', lineKo: '전장도 무대처럼 누비는 두 손 리볼버 사수', lineEn: 'A dual-revolver gunner who works the battlefield like a stage.' },
-  { id: 'ari', ko: '아리', en: 'Ari', lineKo: '늘 졸린 눈으로 방아쇠를 당기는 한 손 리볼버 사수', lineEn: 'A one-handed revolver gunner who always looks half asleep.' },
+  { id: 'bori', ko: '보리', en: 'Bori', lineKo: '전장도 무대처럼 누비는 두 손 리볼버 사수', lineEn: 'A two-handed revolver gunner who works the battlefield like a stage.' },
+  { id: 'ari', ko: '아리', en: 'Ari', lineKo: '늘 졸린 눈으로 방아쇠를 당기는 자동권총 사수', lineEn: 'An auto-pistol gunner who always looks half asleep.' },
 ];
 // 컨셉아트: 캐릭터 → 그림 목록. 개수는 자유(1장이든 여러 장이든 목록에 넣은 만큼 나옴). 2026-12-04 요청자: 3장 고정 없앰.
 // 항목 { f: 파일 이름 앞부분, ko, en: alt·확대 설명, w, h: 원본 크기(생략하면 900×1200 = 3:4) }
@@ -76,7 +76,7 @@ const heroBlock = (compact) => {
     <div class="hero__copy">
       <p class="hero__tag">${compact ? L(...GENRE) : L('GunDraw · ' + GENRE[0], 'GunDraw · ' + GENRE[1])}</p>
       ${compact ? '<h1 class="hero__title">GunDraw</h1>' : `<h1 class="hero__title">${L('외계인의<br>습격을 막아라.', 'Hold off<br>the alien swarm.')}</h1>`}
-      <p class="hero__lead">${compact ? L('외계인의 습격을 막아 내는 분대 슈팅 게임입니다. 총을 뽑아 분대를 무장하고, 몰려오는 외계인 무리를 막아 내세요.', 'A squad shooter about stopping an alien invasion. Pull guns, arm your squad and hold back the alien horde.') : L('총을 뽑아 분대를 무장하고, 몰려오는 외계인 무리를 막아 내세요.', 'Pull guns, arm your squad and hold back the alien horde.')}</p>
+      <p class="hero__lead">${compact ? L('외계인의 습격을 막아 내는 분대 슈팅 게임입니다. 총의 등급을 뽑아 분대를 키우고, 몰려오는 외계인 무리를 막아 내세요.', 'A squad shooter about stopping an alien invasion. Roll gun grades, power up your squad and hold back the alien horde.') : L('총의 등급을 뽑아 분대를 키우고, 몰려오는 외계인 무리를 막아 내세요.', 'Roll gun grades, power up your squad and hold back the alien horde.')}</p>
       <div class="hero__cta">
         ${gdStore()}${compact ? '' : `
         <a class="text-link" href="/games/gundraw/">${L('게임 자세히 보기 ›', 'About the game ›')}</a>`}
@@ -257,8 +257,8 @@ const playBand = (related = '') => `<section class="section section--band play-b
 </section>`;
 
 // ---------- 홈 ----------
-const GAME_DESC_KO = '외계인의 습격을 막아 내는 분대 슈팅 게임, GunDraw. 총을 뽑아 분대를 무장하고 몰려오는 외계인 무리를 막아 내세요. Google Play 출시 예정.';
-const GAME_DESC_EN = 'GunDraw is a squad shooter about stopping an alien invasion. Pull guns, arm your squad and hold back the alien horde. Coming to Google Play.';
+const GAME_DESC_KO = '외계인의 습격을 막아 내는 분대 슈팅 게임, GunDraw. 총의 등급을 뽑아 분대를 키우고 몰려오는 외계인 무리를 막아 내세요. Google Play 출시 예정.';
+const GAME_DESC_EN = 'GunDraw is a squad shooter about stopping an alien invasion. Roll gun grades, power up your squad and hold back the alien horde. Coming to Google Play.';
 const GAME_OG = ORIGIN + '/assets/games/gundraw/og-1200x630.jpg';
 const HOME_DESC_KO = 'JmkFamily는 AI와 함께 게임을 만드는 개인 개발자입니다. 대표 게임 GunDraw는 Google Play 출시를 준비하고 있습니다.';
 const HOME_DESC_EN = 'JmkFamily is a solo developer making games with AI. The featured game, GunDraw, is coming to Google Play.';
@@ -303,7 +303,7 @@ const featuredBlock = () => `<section class="section" id="featured">
       <h2 class="section__title">${L('지금 만들고 있는 게임', 'What I am making now')}</h2>
     </header>
     <div class="game-grid game-grid--featured reveal">
-      ${featuredCard(L('총을 뽑아 분대를 무장하고, 몰려오는 외계인 무리를 막아 내는 게임', 'Pull guns, arm your squad and hold back the alien horde.'))}${RP_ON ? '\n      ' + rpCard() : ''}
+      ${featuredCard(L('총의 등급을 뽑아 분대를 키우고, 몰려오는 외계인 무리를 막아 내는 게임', 'Roll gun grades, power up your squad and hold back the alien horde.'))}${RP_ON ? '\n      ' + rpCard() : ''}
     </div>
     <p class="hero__cta">
       ${GD_STORE ? gdStore() : ''}${RP_ON ? `
