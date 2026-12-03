@@ -200,7 +200,7 @@ const storyBlock = ({ home = false } = {}) => {
 };
 
 const SOON = [['썰물 영장 Ebbwrit', '카드 결투', 'Card duel'], ['Pairpaint 짝꿍색칠', '퍼즐', 'Puzzle'], ['Reverbound', '리듬 러너', 'Rhythm runner'], ['Tickadrum', '리듬', 'Rhythm'], ['Tossaloft 높이통통', '리듬', 'Rhythm']];
-const CARD_ALT = ['밤의 기지 방벽에서 다가오는 외계 생물을 향해 사격하는 분대 네 명', 'A four-member squad firing at incoming aliens on a base wall at night'];
+const CARD_ALT = ['밤의 기지에서 몰려드는 외계 벌레 떼를 향해 총을 쏘는 요원 네 명', 'Four agents firing at a swarm of alien bugs at a base at night']; // 2026-12-04 히어로 배너(9e398c114)를 16:9로 자름
 const featuredCard = (descHtml, cls = '', style = '') => `<a class="game-card${cls}" href="/games/gundraw/"${style}>
         <div class="game-card__art">${visual('card', { alt: CARD_ALT[0], altEn: CARD_ALT[1] }) || '<span aria-hidden="true">GunDraw</span>'}</div>
         <div class="game-card__body">
