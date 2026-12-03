@@ -65,7 +65,7 @@ const published = []; const skipped = [];
 for (const d of DOCS) {
   if (!existsSync(d.src)) { skipped.push([d, '원본 파일 없음']); continue; }
   // HTML 주석(<!-- … -->)은 관리 메모라 게시하지 않고, 게시 조건 검사에서도 뺍니다.
-  const text = readFileSync(d.src, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+  const text = readFileSync(d.src, 'utf8').replace(/<!--[\s\S]*?-->/g, '').replace(/JMKFamily(?![./\w])/g, 'JmkFamily'); // 브랜드 표기 통일(URL·저장소 이름은 그대로)
   const why = BLOCKERS.filter(([re]) => re.test(text)).map(([, n]) => n);
   if (why.length) { skipped.push([d, why.join(', ')]); continue; }
   if (d.privacy && !publishPrivacy) { skipped.push([d, '게시 가능하지만 --publish-privacy 없음(손으로 옮긴 판 유지)']); continue; }
