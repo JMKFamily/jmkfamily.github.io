@@ -252,7 +252,7 @@
  ],
  "conceptArt": {
   "_설명": "GunDraw 컨셉아트·캐릭터 카드. node tools/sync-concept-art.mjs [--ref <커밋>]로 갱신. 화면 구성은 build-pages.mjs의 CONCEPT·CAST",
-  "ref": "bd739444c",
+  "ref": "c0decca85",
   "dir": "projects/gundraw/assets/v10/concept-v2/final",
   "items": [
    {
@@ -296,6 +296,6 @@
     "crop": "top-3x4"
    }
   ],
-  "synced": "bd739444c"
+  "synced": "c0decca85"
  }
 }
