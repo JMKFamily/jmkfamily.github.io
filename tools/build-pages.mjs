@@ -228,8 +228,21 @@ const rpCard = (cls = '', style = '') => !RP_ON ? '' : `<a class="game-card game
         </div>
       </a>`;
 
+// ---------- 코인 스택(웹 게임, 개발 중) — gamehub Pages에 게시된 빌드로 바로 연결. 카드 그림은 실제 게임 화면 캡처(타이틀·코인 판)를 합친 것 ----------
+const CS = { play: 'https://jmkfamily.github.io/gamehub/games/coinstack/', art: '/assets/games/coinstack' };
+const CS_ON = existsSync(join(SITE, 'assets/games/coinstack/card-1280.webp'));
+const csCard = (cls = '', style = '') => !CS_ON ? '' : `<a class="game-card${cls}" href="${CS.play}" rel="noopener"${style}>
+        <div class="game-card__art">${img(`${CS.art}/card-1280.webp`, 1280, 720, { alt: '안경 쓴 너구리 상인이 있는 코인 스택 타이틀 화면과 숫자 코인이 쌓인 퍼즐 판', altEn: 'Coin Stack title screen with a raccoon merchant in glasses, next to the puzzle board of numbered coin stacks', srcset: [1280, 960, 480].map((w) => `${CS.art}/card-${w}.webp ${w}w`).join(', '), sizes: SLOTS.card.main.sizes })}</div>
+        <div class="game-card__body">
+          <h3 class="game-card__title">${L('코인 스택 (개발 중)', 'Coin Stack (in development)')}</h3>
+          <p class="game-card__desc">${L('같은 숫자 코인을 한 칸에 10개 모으면 다음 숫자로 합쳐지는 코인 정렬 퍼즐입니다.', 'A coin-sorting puzzle: gather ten coins of the same number in one slot and they merge into the next number.')}</p>
+          <p class="tag-list"><span class="tag tag--web">${L('웹에서 플레이', 'Play on the web')}</span><span class="tag">${L('퍼즐', 'Puzzle')}</span></p>
+          <span class="game-card__more text-link">${L('바로 플레이 ›', 'Play now ›')}</span>
+        </div>
+      </a>`;
+
 const gameGrid = () => `<div class="game-grid">
-      ${featuredCard(L(...GENRE), ' enter', ' style="--d:120ms"')}${RP_ON ? '\n      ' + rpCard(' enter', ' style="--d:140ms"') : ''}
+      ${featuredCard(L(...GENRE), ' enter', ' style="--d:120ms"')}${RP_ON ? '\n      ' + rpCard(' enter', ' style="--d:140ms"') : ''}${CS_ON ? '\n      ' + csCard(' enter', ' style="--d:150ms"') : ''}
       ${SOON.map(([n, ko, en], i) => `<div class="game-soon enter" style="--d:160ms;--i:${i}">
         <span class="game-soon__name">${n}</span>
         <span class="game-soon__genre">${L(ko, en)}</span>
@@ -303,7 +316,7 @@ const featuredBlock = () => `<section class="section" id="featured">
       <h2 class="section__title">${L('지금 만들고 있는 게임', 'What I am making now')}</h2>
     </header>
     <div class="game-grid game-grid--featured reveal">
-      ${featuredCard(L('총의 등급을 뽑아 분대를 키우고, 몰려오는 외계인 무리를 막아 내는 게임', 'Roll gun grades, power up your squad and hold back the alien horde.'))}${RP_ON ? '\n      ' + rpCard() : ''}
+      ${featuredCard(L('총의 등급을 뽑아 분대를 키우고, 몰려오는 외계인 무리를 막아 내는 게임', 'Roll gun grades, power up your squad and hold back the alien horde.'))}${RP_ON ? '\n      ' + rpCard() : ''}${CS_ON ? '\n      ' + csCard() : ''}
     </div>
     <p class="hero__cta">
       ${GD_STORE ? gdStore() : ''}${RP_ON ? `
