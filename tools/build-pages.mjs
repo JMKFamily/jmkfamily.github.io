@@ -228,11 +228,11 @@ const rpCard = (cls = '', style = '') => !RP_ON ? '' : `<a class="game-card game
         </div>
       </a>`;
 
-// ---------- 코인 스택(웹 게임, 개발 중) — gamehub Pages에 게시된 빌드로 바로 연결. 카드 그림은 실제 게임 화면 캡처(타이틀·코인 판)를 합친 것 ----------
-const CS = { play: 'https://jmkfamily.github.io/gamehub/games/coinstack/', art: '/assets/games/coinstack' };
+// ---------- 코인 스택(웹 게임, 개발 중) — gamehub Pages에 게시된 빌드로 바로 연결. 카드 그림은 Unity 웹 빌드 실제 게임 화면 캡처(전체 화면·판 확대)를 합친 것 ----------
+const CS = { play: 'https://jmkfamily.github.io/gamehub/games/coinstack/unity/', art: '/assets/games/coinstack' };
 const CS_ON = existsSync(join(SITE, 'assets/games/coinstack/card-1280.webp'));
 const csCard = (cls = '', style = '') => !CS_ON ? '' : `<a class="game-card${cls}" href="${CS.play}" rel="noopener"${style}>
-        <div class="game-card__art">${img(`${CS.art}/card-1280.webp`, 1280, 720, { alt: '안경 쓴 너구리 상인이 있는 코인 스택 타이틀 화면과 숫자 코인이 쌓인 퍼즐 판', altEn: 'Coin Stack title screen with a raccoon merchant in glasses, next to the puzzle board of numbered coin stacks', srcset: [1280, 960, 480].map((w) => `${CS.art}/card-${w}.webp ${w}w`).join(', '), sizes: SLOTS.card.main.sizes })}</div>
+        <div class="game-card__art">${img(`${CS.art}/card-1280.webp`, 1280, 720, { alt: '나무 판에 숫자 코인이 쌓여 있고 안경 쓴 너구리 상인이 같은 코인을 모으라고 알려 주는 코인 스택 게임 화면', altEn: 'Coin Stack gameplay: numbered coin stacks on a wooden board, with a raccoon merchant in glasses telling you to gather matching coins', srcset: [1280, 960, 480].map((w) => `${CS.art}/card-${w}.webp ${w}w`).join(', '), sizes: SLOTS.card.main.sizes })}</div>
         <div class="game-card__body">
           <h3 class="game-card__title">${L('코인 스택 (개발 중)', 'Coin Stack (in development)')}</h3>
           <p class="game-card__desc">${L('같은 숫자 코인을 한 칸에 10개 모으면 다음 숫자로 합쳐지는 코인 정렬 퍼즐입니다.', 'A coin-sorting puzzle: gather ten coins of the same number in one slot and they merge into the next number.')}</p>
