@@ -245,7 +245,9 @@ const csCard = (cls = '', style = '') => !CS_ON ? '' : `<a class="game-card${cls
 
 // ---------- 신규 프로젝트(기획 중) — 그림·이름이 정해지기 전까지 글만. 가칭이 생기면 NEW.name을 바꿈 ----------
 const NEW = { name: ['개발 중 신작', 'New game in development'], genre: ['숫자 퍼즐', 'Number puzzle'], badge: ['기획 중', 'In planning'] };
-const newItem = (cls = '', style = '') => `<div class="game-soon${cls}"${style}>
+// 2026-12-12 요청자: '이미지작업이 되면 홈페이지도 신규팀의 프로젝트이름을 정한 뒤 업데이트' → 이름·이미지·소개를 마스터가 보낼 때까지 끔
+const NEW_ON = false;
+const newItem = (cls = '', style = '') => !NEW_ON ? '' : `<div class="game-soon${cls}"${style}>
         <span class="game-soon__name">${L(...NEW.name)}</span>
         <span class="game-soon__genre">${L(...NEW.genre)}</span>
         <span class="game-soon__badge">${L(...NEW.badge)}</span>
@@ -283,8 +285,8 @@ const playBand = (related = '') => `<section class="section section--band play-b
 const GAME_DESC_KO = '외계인의 습격을 막아 내는 분대 슈팅 게임, GunDraw. 총의 등급을 뽑아 분대를 키우고 몰려오는 외계인 무리를 막아 내세요. Google Play 출시 예정.';
 const GAME_DESC_EN = 'GunDraw is a squad shooter about stopping an alien invasion. Roll gun grades, power up your squad and hold back the alien horde. Coming to Google Play.';
 const GAME_OG = ORIGIN + '/assets/games/gundraw/og-1200x630.jpg';
-const HOME_DESC_KO = 'JmkFamily는 AI와 함께 게임을 만드는 개인 개발자입니다. 지금은 웹에서 해 볼 수 있는 코인 정렬 퍼즐 코인 스택과 새 숫자 퍼즐을 만들고 있습니다.';
-const HOME_DESC_EN = 'JmkFamily is a solo developer making games with AI, currently working on Coin Stack, a coin-sorting puzzle you can play on the web, and a new number puzzle.';
+const HOME_DESC_KO = 'JmkFamily는 AI와 함께 게임을 만드는 개인 개발자입니다. 지금은 웹에서 해 볼 수 있는 코인 정렬 퍼즐 코인 스택을 만들고 있습니다.';
+const HOME_DESC_EN = 'JmkFamily is a solo developer making games with AI, currently working on Coin Stack, a coin-sorting puzzle you can play on the web.';
 
 const brandHero = () => {
   const vis = visual('banner', HERO_ALT);
