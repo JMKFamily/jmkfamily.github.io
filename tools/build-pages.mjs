@@ -70,7 +70,7 @@ function visual(slot, { alt = '', altEn = '', cls = '', zoom = false } = {}) {
 const HERO_ALT = { zoom: true, alt: '밤의 기지에서 몰려드는 외계 벌레 떼를 향해 총을 쏘는 요원 네 명', altEn: 'Four agents firing at a swarm of alien bugs at a base at night' };
 const GENRE = ['외계인 슈팅', 'Alien shooter'];
 const heroBlock = (compact) => {
-  const vis = visual('banner', HERO_ALT);
+  const vis = LEGACY_ON ? visual('banner', HERO_ALT) : '';
   return `<section class="hero${compact ? ' hero--compact' : ''}${vis ? ' hero--banner' : ''}">
   <div class="wrap hero__in">
     <div class="hero__copy">
@@ -214,7 +214,9 @@ const RP = REDPILL;
 const rpSet = (base, ws) => ws.filter((w) => existsSync(join(SITE, RP.art.slice(1), `${base}-${w}.webp`)));
 const RP_CARD = rpSet('card', [1280, 960, 640]);
 const RP_MISS = [...rpMissing(), ...(RP_CARD.length ? [] : ['card 그림'])];
-const RP_ON = !RP_MISS.length;
+// 2026-12-12 요청자: '홈페이지에서 건드로우와 레드필을 내리고 코인스택과 지금의 신규 프로젝트를 올려두세요.' → GunDraw·RedPill은 LEGACY_ON=false로 꺼 둠(코드는 남김)
+const LEGACY_ON = false;
+const RP_ON = LEGACY_ON && !RP_MISS.length;
 console.log(RP_ON ? 'RedPill 켜짐' : `RedPill 꺼짐 (비어 있음: ${RP_MISS.join(', ')})`);
 const rpTags = () => `<p class="tag-list"><span class="tag">${L('웹 데모', 'Web demo')}</span><span class="tag">${L('PC 출시 예정', 'Coming to PC')}</span></p>`;
 const rpFull = (cls = 'btn--ghost') => RP.full ? `<a class="btn ${cls}" href="${RP.full}" rel="noopener">${L('풀버전', 'Full version')}<span class="btn__tag">${L('개발 중', 'In development')}</span></a>` : '';
@@ -241,9 +243,17 @@ const csCard = (cls = '', style = '') => !CS_ON ? '' : `<a class="game-card${cls
         </div>
       </a>`;
 
+// ---------- 신규 프로젝트(기획 중) — 그림·이름이 정해지기 전까지 글만. 가칭이 생기면 NEW.name을 바꿈 ----------
+const NEW = { name: ['개발 중 신작', 'New game in development'], genre: ['숫자 퍼즐', 'Number puzzle'], badge: ['기획 중', 'In planning'] };
+const newItem = (cls = '', style = '') => `<div class="game-soon${cls}"${style}>
+        <span class="game-soon__name">${L(...NEW.name)}</span>
+        <span class="game-soon__genre">${L(...NEW.genre)}</span>
+        <span class="game-soon__badge">${L(...NEW.badge)}</span>
+      </div>`;
+
 const gameGrid = () => `<div class="game-grid">
-      ${featuredCard(L(...GENRE), ' enter', ' style="--d:120ms"')}${RP_ON ? '\n      ' + rpCard(' enter', ' style="--d:140ms"') : ''}${CS_ON ? '\n      ' + csCard(' enter', ' style="--d:150ms"') : ''}
-      ${SOON.map(([n, ko, en], i) => `<div class="game-soon enter" style="--d:160ms;--i:${i}">
+      ${LEGACY_ON ? featuredCard(L(...GENRE), ' enter', ' style="--d:120ms"') : ''}${RP_ON ? '\n      ' + rpCard(' enter', ' style="--d:140ms"') : ''}${CS_ON ? '\n      ' + csCard(' enter', ' style="--d:150ms"') : ''}
+      ${newItem(' enter', ' style="--d:160ms;--i:0"')}${!LEGACY_ON ? '' : SOON.map(([n, ko, en], i) => `<div class="game-soon enter" style="--d:160ms;--i:${i}">
         <span class="game-soon__name">${n}</span>
         <span class="game-soon__genre">${L(ko, en)}</span>
         <span class="game-soon__badge">${L('준비 중', 'In the works')}</span>
@@ -273,8 +283,8 @@ const playBand = (related = '') => `<section class="section section--band play-b
 const GAME_DESC_KO = '외계인의 습격을 막아 내는 분대 슈팅 게임, GunDraw. 총의 등급을 뽑아 분대를 키우고 몰려오는 외계인 무리를 막아 내세요. Google Play 출시 예정.';
 const GAME_DESC_EN = 'GunDraw is a squad shooter about stopping an alien invasion. Roll gun grades, power up your squad and hold back the alien horde. Coming to Google Play.';
 const GAME_OG = ORIGIN + '/assets/games/gundraw/og-1200x630.jpg';
-const HOME_DESC_KO = 'JmkFamily는 AI와 함께 게임을 만드는 개인 개발자입니다. 대표 게임 GunDraw는 Google Play 출시를 준비하고 있습니다.';
-const HOME_DESC_EN = 'JmkFamily is a solo developer making games with AI. The featured game, GunDraw, is coming to Google Play.';
+const HOME_DESC_KO = 'JmkFamily는 AI와 함께 게임을 만드는 개인 개발자입니다. 지금은 웹에서 해 볼 수 있는 코인 정렬 퍼즐 코인 스택과 새 숫자 퍼즐을 만들고 있습니다.';
+const HOME_DESC_EN = 'JmkFamily is a solo developer making games with AI, currently working on Coin Stack, a coin-sorting puzzle you can play on the web, and a new number puzzle.';
 
 const brandHero = () => {
   const vis = visual('banner', HERO_ALT);
@@ -312,14 +322,15 @@ const aboutBlock = () => `<section class="section section--alt">
 const featuredBlock = () => `<section class="section" id="featured">
   <div class="wrap">
     <header class="section__head">
-      <p class="section__eyebrow">${RP_ON ? L('대표 게임', 'Featured games') : L('대표 게임', 'Featured game')}</p>
+      <p class="section__eyebrow">${L('대표 게임', 'Featured games')}</p>
       <h2 class="section__title">${L('지금 만들고 있는 게임', 'What I am making now')}</h2>
     </header>
     <div class="game-grid game-grid--featured reveal">
-      ${featuredCard(L('총의 등급을 뽑아 분대를 키우고, 몰려오는 외계인 무리를 막아 내는 게임', 'Roll gun grades, power up your squad and hold back the alien horde.'))}${RP_ON ? '\n      ' + rpCard() : ''}${CS_ON ? '\n      ' + csCard() : ''}
+      ${!LEGACY_ON ? '' : featuredCard(L('총의 등급을 뽑아 분대를 키우고, 몰려오는 외계인 무리를 막아 내는 게임', 'Roll gun grades, power up your squad and hold back the alien horde.'))}${RP_ON ? '\n      ' + rpCard() : ''}${CS_ON ? '\n      ' + csCard() : ''}
+      ${newItem()}
     </div>
     <p class="hero__cta">
-      ${GD_STORE ? gdStore() : ''}${RP_ON ? `
+      ${LEGACY_ON && GD_STORE ? gdStore() : ''}${RP_ON ? `
       <a class="btn btn--ghost" href="${RP.play}" rel="noopener">${L('RedPill 데모 체험', 'Try the RedPill demo')}</a>${RP.full ? '\n      ' + rpFull() : ''}` : ''}
       <a class="text-link" href="/games/">${L('게임 전체 보기 ›', 'All games ›')}</a>
     </p>
@@ -336,7 +347,7 @@ const contactBand = () => `<section class="section section--band play-band">
 
 write('index.html', layout({
   path: '/', current: 'home', titleKo: 'JmkFamily — AI와 함께 게임을 만드는 개인 개발자', titleEn: 'JmkFamily — Solo developer making games with AI', descKo: HOME_DESC_KO, descEn: HOME_DESC_EN,
-  body: [brandHero(), aboutBlock(), featuredBlock(), castBlock(), storyBlock({ home: true }), contactBand()].join('\n\n'),
+  body: [brandHero(), aboutBlock(), featuredBlock(), ...(LEGACY_ON ? [castBlock(), storyBlock({ home: true })] : []), contactBand()].join('\n\n'),
 }));
 
 // ---------- 게임 목록 ----------
@@ -423,15 +434,15 @@ function writeStoryPage(slug, { playHref, playKo, playEn }) {
 
 // ---------- GunDraw 상세 ----------
 const docsJson = join(SITE, 'assets/data/docs.json');
-const extraDocs = existsSync(docsJson) ? JSON.parse(readFileSync(docsJson, 'utf8')).filter((d) => d.url !== '/privacy.html') : [];
+const extraDocs = existsSync(docsJson) ? JSON.parse(readFileSync(docsJson, 'utf8')).filter((d) => d.url !== '/privacy.html' && (LEGACY_ON || !d.url.startsWith('/gundraw/'))) : [];
 const related = `\n    <p class="play-band__note">${L('관련 문서', 'Related')}: <a class="text-link" href="/privacy.html">${L('개인정보처리방침', 'Privacy Policy')}</a>${extraDocs.map((d) => ` · <a class="text-link" href="${d.url}">${L(d.titleKo, d.titleEn)}</a>`).join('')}</p>`;
 const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'VideoGame', name: 'GunDraw', alternateName: '건드로우', genre: GENRE[1], gamePlatform: 'Android', operatingSystem: 'Android', url: ORIGIN + '/games/gundraw/', image: GAME_OG, inLanguage: ['ko', 'en'], ...(GD_STORE ? { installUrl: GD_STORE } : {}) });
-write('games/gundraw/index.html', layout({
+if (LEGACY_ON) write('games/gundraw/index.html', layout({
   path: '/games/gundraw/', current: 'games', titleKo: 'GunDraw — JmkFamily', titleEn: 'GunDraw — JmkFamily',
   descKo: GAME_DESC_KO, descEn: GAME_DESC_EN, jsonld: ld, ogImage: GAME_OG,
   body: [heroBlock(true), stepsBlock(), castBlock(), conceptBlock(), shotsBlock(), storySection('gundraw'), storyBlock(), playBand(related)].filter(Boolean).join('\n\n'),
 }));
-writeStoryPage('gundraw', {}); // 안내 장이 없어 표지에 플레이 버튼을 두지 않음
+if (LEGACY_ON) writeStoryPage('gundraw', {}); // 안내 장이 없어 표지에 플레이 버튼을 두지 않음
 
 // ---------- RedPill 상세(켜졌을 때만 씀) ----------
 if (RP_ON) {
@@ -555,8 +566,8 @@ else write('privacy.html', layout({ path: '/privacy.html', current: '', titleKo:
 
 // ---------- robots / sitemap / app-ads ----------
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
-const storyUrls = Object.values(STORIES).filter((g) => BOOK[g.slug] && !g.noindex && (g.slug !== 'redpill' || RP_ON)).map((g) => `/games/${g.slug}/story/`);
-const urls = ['/', '/games/', '/games/gundraw/', ...(RP_ON ? [RP.href] : []), ...storyUrls, '/docs/', '/privacy.html', '/contact/', ...(boardOn ? ['/support/'] : []), ...extraDocs.map((d) => d.url)];
+const storyUrls = Object.values(STORIES).filter((g) => LEGACY_ON && BOOK[g.slug] && !g.noindex && (g.slug !== 'redpill' || RP_ON)).map((g) => `/games/${g.slug}/story/`);
+const urls = ['/', '/games/', ...(LEGACY_ON ? ['/games/gundraw/'] : []), ...(RP_ON ? [RP.href] : []), ...storyUrls, '/docs/', '/privacy.html', '/contact/', ...(boardOn ? ['/support/'] : []), ...extraDocs.map((d) => d.url)];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${ORIGIN}${u}</loc><lastmod>2026-11-27</lastmod></url>`).join('\n')}\n</urlset>\n`);
 write('app-ads.txt', `# app-ads.txt for JmkFamily
 google.com, pub-8168028625158196, DIRECT, f08c47fec0942fa0
