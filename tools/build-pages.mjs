@@ -243,19 +243,23 @@ const csCard = (cls = '', style = '') => !CS_ON ? '' : `<a class="game-card${cls
         </div>
       </a>`;
 
-// ---------- 신규 프로젝트(기획 중) — 그림·이름이 정해지기 전까지 글만. 가칭이 생기면 NEW.name을 바꿈 ----------
-const NEW = { name: ['개발 중 신작', 'New game in development'], genre: ['숫자 퍼즐', 'Number puzzle'], badge: ['기획 중', 'In planning'] };
-// 2026-12-12 요청자: '이미지작업이 되면 홈페이지도 신규팀의 프로젝트이름을 정한 뒤 업데이트' → 이름·이미지·소개를 마스터가 보낼 때까지 끔
-const NEW_ON = false;
-const newItem = (cls = '', style = '') => !NEW_ON ? '' : `<div class="game-soon${cls}"${style}>
-        <span class="game-soon__name">${L(...NEW.name)}</span>
-        <span class="game-soon__genre">${L(...NEW.genre)}</span>
-        <span class="game-soon__badge">${L(...NEW.badge)}</span>
+// ---------- 신규 프로젝트: 똑딱 링(Tick Ring, 개발 중) — 웹 빌드가 없어 플레이 링크 없음(링크 없는 카드) ----------
+// 2026-12-12 마스터 전달로 켬. 카드 그림은 1차 리소스 판 실제 화면 3장을 합친 것이고 나중에 바뀜:
+// 원본 경로는 tools/game-assets.json의 tickringArt 한 곳에서 관리하고, 바뀌면 node tools/make-tickring-card.mjs 를 다시 실행
+const NEW = { art: '/assets/games/tickring', name: ['똑딱 링', 'Tick Ring'], desc: ['누를 때마다 똑딱 돌아가는 링, 같은 숫자를 받아 합쳐 12까지!', 'Every tap ticks the ring around. Catch matching numbers and merge them all the way to 12!'], alt: ['육각 링 가운데 숫자와 둘레의 숫자 코인이 보이는 똑딱 링 게임 화면 3장(레벨 1 시작, 레벨 3 플레이, 레벨 5 실패 창)', 'Three Tick Ring screens: the hexagonal ring with numbered coins at level 1 and level 3, and the level 5 fail popup'] };
+const NEW_ON = existsSync(join(SITE, 'assets/games/tickring/card-1280.webp'));
+const newItem = (cls = '', style = '') => !NEW_ON ? '' : `<div class="game-card${cls}"${style}>
+        <div class="game-card__art">${img(`${NEW.art}/card-1280.webp`, 1280, 720, { alt: NEW.alt[0], altEn: NEW.alt[1], srcset: [1280, 960, 480].map((w) => `${NEW.art}/card-${w}.webp ${w}w`).join(', '), sizes: SLOTS.card.main.sizes })}</div>
+        <div class="game-card__body">
+          <h3 class="game-card__title">${L(...NEW.name)}</h3>
+          <p class="game-card__desc">${L(...NEW.desc)}</p>
+          <p class="tag-list"><span class="tag">${L('개발 중', 'In development')}</span><span class="tag">${L('퍼즐', 'Puzzle')}</span></p>
+        </div>
       </div>`;
 
 const gameGrid = () => `<div class="game-grid">
       ${LEGACY_ON ? featuredCard(L(...GENRE), ' enter', ' style="--d:120ms"') : ''}${RP_ON ? '\n      ' + rpCard(' enter', ' style="--d:140ms"') : ''}${CS_ON ? '\n      ' + csCard(' enter', ' style="--d:150ms"') : ''}
-      ${newItem(' enter', ' style="--d:160ms;--i:0"')}${!LEGACY_ON ? '' : SOON.map(([n, ko, en], i) => `<div class="game-soon enter" style="--d:160ms;--i:${i}">
+      ${newItem(' enter', ' style="--d:160ms"')}${!LEGACY_ON ? '' : SOON.map(([n, ko, en], i) => `<div class="game-soon enter" style="--d:160ms;--i:${i}">
         <span class="game-soon__name">${n}</span>
         <span class="game-soon__genre">${L(ko, en)}</span>
         <span class="game-soon__badge">${L('준비 중', 'In the works')}</span>
@@ -285,8 +289,8 @@ const playBand = (related = '') => `<section class="section section--band play-b
 const GAME_DESC_KO = '외계인의 습격을 막아 내는 분대 슈팅 게임, GunDraw. 총의 등급을 뽑아 분대를 키우고 몰려오는 외계인 무리를 막아 내세요. Google Play 출시 예정.';
 const GAME_DESC_EN = 'GunDraw is a squad shooter about stopping an alien invasion. Roll gun grades, power up your squad and hold back the alien horde. Coming to Google Play.';
 const GAME_OG = ORIGIN + '/assets/games/gundraw/og-1200x630.jpg';
-const HOME_DESC_KO = 'JmkFamily는 AI와 함께 게임을 만드는 개인 개발자입니다. 지금은 웹에서 해 볼 수 있는 코인 정렬 퍼즐 코인 스택을 만들고 있습니다.';
-const HOME_DESC_EN = 'JmkFamily is a solo developer making games with AI, currently working on Coin Stack, a coin-sorting puzzle you can play on the web.';
+const HOME_DESC_KO = 'JmkFamily는 AI와 함께 게임을 만드는 개인 개발자입니다. 지금은 웹에서 해 볼 수 있는 코인 정렬 퍼즐 코인 스택과 숫자 퍼즐 똑딱 링을 만들고 있습니다.';
+const HOME_DESC_EN = 'JmkFamily is a solo developer making games with AI, currently working on Coin Stack, a coin-sorting puzzle you can play on the web, and Tick Ring, a number puzzle.';
 
 const brandHero = () => {
   const vis = visual('banner', HERO_ALT);

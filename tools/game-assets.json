@@ -297,5 +297,13 @@
    }
   ],
   "synced": "c0decca85"
+ },
+ "tickringArt": {
+  "_설명": "똑딱 링 카드 그림 원본(한 곳에서 관리). 그림이 바뀌면 dir·파일 이름만 고치고 node tools/make-tickring-card.mjs 실행",
+  "dir": "D:/gamehub-bench-archive/tickring-wt/projects/tickring/reviews/r1",
+  "main": "04_board_L3_play.png",
+  "left": "02_board_L1_start.png",
+  "right": "05_fail_popup_L5.png",
+  "out": "assets/games/tickring"
  }
 }
