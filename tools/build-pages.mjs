@@ -243,10 +243,10 @@ const csCard = (cls = '', style = '') => !CS_ON ? '' : `<a class="game-card${cls
         </div>
       </a>`;
 
-// ---------- 신규 프로젝트: 똑딱 링(Tick Ring, 개발 중) — 웹 빌드가 없어 플레이 링크 없음(링크 없는 카드) ----------
+// ---------- 신규 프로젝트: 스핀매치(Spin Match, 옛 이름 똑딱 링, 개발 중) — 웹 빌드가 없어 플레이 링크 없음(링크 없는 카드) ----------
 // 2026-12-12 마스터 전달로 켬. 카드 그림은 1차 리소스 판 실제 화면 3장을 합친 것이고 나중에 바뀜:
 // 원본 경로는 tools/game-assets.json의 tickringArt 한 곳에서 관리하고, 바뀌면 node tools/make-tickring-card.mjs 를 다시 실행
-const NEW = { art: '/assets/games/tickring', name: ['똑딱 링', 'Tick Ring'], desc: ['누를 때마다 똑딱 돌아가는 링, 같은 숫자를 받아 합쳐 12까지!', 'Every tap ticks the ring around. Catch matching numbers and merge them all the way to 12!'], alt: ['육각 링 가운데 숫자와 둘레의 숫자 코인이 보이는 똑딱 링 게임 화면 3장(레벨 1 시작, 레벨 3 플레이, 레벨 5 실패 창)', 'Three Tick Ring screens: the hexagonal ring with numbered coins at level 1 and level 3, and the level 5 fail popup'] };
+const NEW = { art: '/assets/games/tickring', name: ['스핀매치', 'Spin Match'], desc: ['회전판을 좌우로 돌려 같은 숫자 코인 세 개를 합치는 퍼즐', 'Turn the wheel left or right and merge three coins with the same number.'], alt: ['육각 링 가운데 숫자와 둘레의 숫자 코인이 보이는 스핀매치 개발 중 화면 3장(레벨 1 시작, 레벨 3 플레이, 레벨 5 실패 창)', 'Three in-development Spin Match screens: the hexagonal ring with numbered coins at level 1 and level 3, and the level 5 fail popup'] };
 const NEW_ON = existsSync(join(SITE, 'assets/games/tickring/card-1280.webp'));
 const newItem = (cls = '', style = '') => !NEW_ON ? '' : `<div class="game-card${cls}"${style}>
         <div class="game-card__art">${img(`${NEW.art}/card-1280.webp`, 1280, 720, { alt: NEW.alt[0], altEn: NEW.alt[1], srcset: [1280, 960, 480].map((w) => `${NEW.art}/card-${w}.webp ${w}w`).join(', '), sizes: SLOTS.card.main.sizes })}</div>
@@ -289,8 +289,8 @@ const playBand = (related = '') => `<section class="section section--band play-b
 const GAME_DESC_KO = '외계인의 습격을 막아 내는 분대 슈팅 게임, GunDraw. 총의 등급을 뽑아 분대를 키우고 몰려오는 외계인 무리를 막아 내세요. Google Play 출시 예정.';
 const GAME_DESC_EN = 'GunDraw is a squad shooter about stopping an alien invasion. Roll gun grades, power up your squad and hold back the alien horde. Coming to Google Play.';
 const GAME_OG = ORIGIN + '/assets/games/gundraw/og-1200x630.jpg';
-const HOME_DESC_KO = 'JmkFamily는 AI와 함께 게임을 만드는 개인 개발자입니다. 지금은 웹에서 해 볼 수 있는 코인 정렬 퍼즐 코인 스택과 숫자 퍼즐 똑딱 링을 만들고 있습니다.';
-const HOME_DESC_EN = 'JmkFamily is a solo developer making games with AI, currently working on Coin Stack, a coin-sorting puzzle you can play on the web, and Tick Ring, a number puzzle.';
+const HOME_DESC_KO = 'JmkFamily는 AI와 함께 게임을 만드는 개인 개발자입니다. 지금은 웹에서 해 볼 수 있는 코인 정렬 퍼즐 코인 스택과 숫자 퍼즐 스핀매치를 만들고 있습니다.';
+const HOME_DESC_EN = 'JmkFamily is a solo developer making games with AI, currently working on Coin Stack, a coin-sorting puzzle you can play on the web, and Spin Match, a number puzzle.';
 
 const brandHero = () => {
   const vis = visual('banner', HERO_ALT);
