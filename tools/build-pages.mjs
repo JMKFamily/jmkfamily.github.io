@@ -246,7 +246,7 @@ const csCard = (cls = '', style = '') => !CS_ON ? '' : `<a class="game-card${cls
 // ---------- 신규 프로젝트: 스핀매치(Spin Match, 옛 이름 똑딱 링, 개발 중) — 웹 빌드가 없어 플레이 링크 없음(링크 없는 카드) ----------
 // 2026-12-12 마스터 전달로 켬. 카드 그림은 1차 리소스 판 실제 화면 3장을 합친 것이고 나중에 바뀜:
 // 원본 경로는 tools/game-assets.json의 tickringArt 한 곳에서 관리하고, 바뀌면 node tools/make-tickring-card.mjs 를 다시 실행
-const NEW = { art: '/assets/games/tickring', name: ['스핀매치', 'Spin Match'], desc: ['회전판을 좌우로 돌려 같은 숫자 코인 세 개를 합치는 퍼즐', 'Turn the wheel left or right and merge three coins with the same number.'], alt: ['육각 링 가운데 숫자와 둘레의 숫자 코인이 보이는 스핀매치 개발 중 화면 3장(레벨 1 시작, 레벨 3 플레이, 레벨 5 실패 창)', 'Three in-development Spin Match screens: the hexagonal ring with numbered coins at level 1 and level 3, and the level 5 fail popup'] };
+const NEW = { art: '/assets/games/tickring', name: ['스핀매치', 'Spin Match'], desc: ['회전판을 좌우로 돌려 같은 숫자 코인 세 개를 합치는 퍼즐', 'Turn the wheel left or right and merge three coins with the same number.'], alt: ['초록 바닥 위 나무 회전판과 숫자 동전이 보이는 스핀매치 화면 3장(레벨 3, 회전판이 두 개인 레벨 11, 클리어 화면)', 'Three Spin Match screens: a wooden wheel with numbered coins on a green board at level 3, level 11 with two wheels, and the level clear screen'] };
 const NEW_ON = existsSync(join(SITE, 'assets/games/tickring/card-1280.webp'));
 const newItem = (cls = '', style = '') => !NEW_ON ? '' : `<div class="game-card${cls}"${style}>
         <div class="game-card__art">${img(`${NEW.art}/card-1280.webp`, 1280, 720, { alt: NEW.alt[0], altEn: NEW.alt[1], srcset: [1280, 960, 480].map((w) => `${NEW.art}/card-${w}.webp ${w}w`).join(', '), sizes: SLOTS.card.main.sizes })}</div>
