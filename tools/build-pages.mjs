@@ -255,8 +255,8 @@ const APPS = {
   chainblock: {
     art: '/assets/games/chainblock', name: ['체인블록', 'Chain Block'], status: ['개발 중', 'In development'], // 영어 이름은 바뀔 수 있음
     desc: ['하나를 밀면 같은 색 블록이 함께 움직이는 퍼즐입니다. 같은 색을 모두 출구 앞에 맞추면 돌처럼 부서지며 사라집니다.', 'Slide one block and every block of that color moves with it. Line them all up at their exits and they shatter like stone.'],
-    note: ['개발 중 화면 시안', 'Work-in-progress mockup'], // 실제 게임 캡처로 바꾸면 이 줄과 alt의 '시안'을 지움
-    alt: ['체인블록 개발 중 화면 시안 3장: 빨간 블록이 출구 앞에서 부서지는 장면, 파란 판 위에 빨강·노랑·파랑 블록이 놓인 레벨 11, 체인블록 제목 화면', 'Three work-in-progress mockups of the block puzzle: red blocks shattering at their exits, level 11 with red, yellow and blue blocks on a blue board, and the Korean title screen'],
+    note: ['개발 중 화면', 'Work in progress'], // 카드 그림 위 작은 표시. 출시하면 이 줄을 지움
+    alt: ['체인블록 개발 중 화면 3장: 파란 블록이 출구 앞에서 부서지는 레벨 8, 파란 판 위에 빨강·노랑·파랑 블록이 놓인 레벨 11, 체인블록 제목 화면', 'Three screens from the block puzzle in development: blue blocks shattering at their exits on level 8, level 11 with red, yellow and blue blocks on a blue board, and the Korean title screen'],
   },
 };
 const appOn = (g) => existsSync(join(SITE, g.art.slice(1), 'card-1280.webp'));

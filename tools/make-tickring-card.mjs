@@ -14,7 +14,7 @@ const C = JSON.parse(readFileSync(join(SITE, 'tools/game-assets.json'), 'utf8'))
 if (!C) { console.error('사용: node tools/make-tickring-card.mjs [tickring|chainblock]'); process.exit(2); }
 const [HM, HS] = C.heights || [680, 600];
 const crop = C.crop ? { ratio: `${C.crop.size[0]}/${C.crop.size[1] - C.crop.top - C.crop.bottom}`, y: 100 * C.crop.top / (C.crop.top + C.crop.bottom) } : { ratio: '1080/1920', y: 50 };
-const uri = (f) => 'data:image/png;base64,' + readFileSync(join(C.dir, f)).toString('base64');
+const uri = (f) => `data:image/${/\.jpe?g$/i.test(f) ? 'jpeg' : 'png'};base64,` + readFileSync(join(C.dir, f)).toString('base64');
 const panel = (f, h, y = crop.y) => `<div style="height:${h}px;aspect-ratio:${crop.ratio};border-radius:20px;overflow:hidden;box-shadow:0 10px 30px #000a;flex:none"><img src="${uri(f)}" style="width:100%;height:100%;object-fit:cover;object-position:50% ${y}%;display:block"></div>`;
 const html = `<html><body style="margin:0;width:1280px;height:720px;overflow:hidden;background:${C.bg || 'radial-gradient(ellipse at 50% 45%,#1f4a2c,#0b1710 75%)'};display:flex;align-items:center;justify-content:center;gap:30px">${panel(C.left, HS, C.y?.left)}${panel(C.main, HM, C.y?.main)}${panel(C.right, HS, C.y?.right)}</body></html>`;
 const OUT = join(SITE, C.out); mkdirSync(OUT, { recursive: true });

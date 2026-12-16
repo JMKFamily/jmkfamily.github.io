@@ -306,5 +306,5 @@
   "right": "06_clear.png",
   "out": "assets/games/tickring"
  },
- "chainblockArt": {"_설명":"체인블록 카드 그림 원본(한 곳에서 관리). 지금은 개발 중 화면 시안이라 광고 자리와 버전 글자를 잘라 냄. 실제 캡처로 바꾸면 dir·파일 이름·crop·y를 고치고 node tools/make-tickring-card.mjs chainblock 실행, build-pages.mjs의 note와 alt도 고침","dir":"D:/gamehub-bench-archive/chainblock-wt/projects/chainblock/Docs/art-director/mock3","main":"play_A3.png","left":"set_shatter.png","right":"set_intro.png","out":"assets/games/chainblock","bg":"radial-gradient(ellipse at 50% 45%,#35527f,#16233d 78%)","heights":[570,480],"crop":{"size":[941,1672],"top":0,"bottom":140},"y":{"right":100}}
+ "chainblockArt": {"_설명":"체인블록 카드 그림 원본(한 곳에서 관리). 실제 게임 화면이며 빈 광고 자리와 버전 글자를 잘라 냄. 그림을 바꾸면 dir·파일 이름·crop·y를 고치고 node tools/make-tickring-card.mjs chainblock 실행, build-pages.mjs의 note와 alt도 고침","dir":"D:/gamehub-bench-archive/chainblock-wt/projects/chainblock/Docs/art-director/art3/screens","main":"03_play_L11.jpg","left":"05_shatter_2.jpg","right":"01_intro_logo.jpg","out":"assets/games/chainblock","bg":"radial-gradient(ellipse at 50% 45%,#35527f,#16233d 78%)","heights":[570,480],"crop":{"size":[1080,1920],"top":0,"bottom":144},"y":{"right":100}}
 }
