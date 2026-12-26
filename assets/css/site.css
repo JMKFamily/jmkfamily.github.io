@@ -706,3 +706,7 @@ html[data-lang="en"] .sp-running::after { content: " · cont."; }
 .sp-branch::before, .sp-branch::after { content: ""; flex: 1; height: 1px; background: var(--c-line); }
 .sp-branch span { flex: none; max-width: 70%; }
 .sheet__flow > .sp-branch:first-child, .sp-running + .sp-branch { margin-top: 4px; }
+
+/* 문의 게시판: 게임 상태 안내(글쓴이) */
+.support-panel > .notice { margin: 0 0 var(--sp-5); }
+.notice--state { border-left-color: var(--c-accent); color: var(--c-ink); }

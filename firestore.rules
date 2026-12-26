@@ -20,11 +20,13 @@ service cloud.firestore {
       allow create: if signedIn()
         && id.matches('^[0-9a-f]{64}$')
         && request.resource.data.keys().hasAll(['category', 'title', 'body', 'createdAt', 'status', 'indexId'])
-        && request.resource.data.keys().hasOnly(['category', 'title', 'body', 'email', 'createdAt', 'status', 'indexId'])
+        && request.resource.data.keys().hasOnly(['category', 'title', 'body', 'email', 'state', 'createdAt', 'status', 'indexId'])
         && okCategory(request.resource.data.category)
         && request.resource.data.title is string && request.resource.data.title.size() >= 1 && request.resource.data.title.size() <= 80
         && request.resource.data.body is string && request.resource.data.body.size() >= 1 && request.resource.data.body.size() <= 2000
         && (!('email' in request.resource.data) || (request.resource.data.email is string && request.resource.data.email.size() <= 120))
+        // 게임에서 넘어온 상태(JSON 글자). 글쓴이는 만들 때만 쓸 수 있음(update는 운영자만).
+        && (!('state' in request.resource.data) || (request.resource.data.state is string && request.resource.data.state.size() >= 2 && request.resource.data.state.size() <= 2000))
         && request.resource.data.status == 'open'
         && request.resource.data.createdAt == request.time
         && request.resource.data.indexId is string && request.resource.data.indexId.size() == 20

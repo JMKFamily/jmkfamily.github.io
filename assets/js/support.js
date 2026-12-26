@@ -1,10 +1,16 @@
 // /support/ 화면: 문의 작성, 내 문의 보기, 공개 목록.
-import { enabled, T, $, onLang, catName, statusName, fmtDate, newReceipt, normReceipt, showReceipt, ticketId, firebase, ensureUser, errText } from './support-core.js';
+import { enabled, T, $, onLang, catName, statusName, fmtDate, newReceipt, normReceipt, showReceipt, ticketId, firebase, ensureUser, errText, parseCsState, gameName } from './support-core.js';
 
 const off = $('#sp-off'), app = $('#sp-app');
 if (!enabled) { off.hidden = false; } else { off.hidden = true; app.hidden = false; init(); }
 
 function init() {
+  // 게임에서 넘어온 상태(#cs=…): 읽고 곧바로 주소에서 지움. 값은 화면에 보이지 않고 접수할 때 함께 저장됨.
+  const cs = parseCsState(location.hash);
+  if (/^#cs=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search + '#new');
+  $('#sp-state').hidden = !cs; $('#sp-webnote').hidden = !!cs;
+  const tag = () => (cs ? `[${gameName(cs.app)}] ` : '');
+  if (cs) { $('#f-title').value = tag(); onLang(() => { const v = $('#f-title').value; const old = /^\[[^\]]{1,40}\] /.exec(v); if (old) $('#f-title').value = tag() + v.slice(old[0].length); }); }
   // 탭
   const tabs = [...document.querySelectorAll('[data-tab]')];
   const show = (name) => {
@@ -41,6 +47,7 @@ function init() {
       const idxRef = doc(collection(f.db, 'ticket_index'));
       const data = { category: cat, title, body, status: 'open', createdAt: serverTimestamp(), indexId: idxRef.id };
       if (email) data.email = email;
+      if (cs) data.state = cs.json;
       const b = writeBatch(f.db);
       b.set(doc(f.db, 'tickets', id), data);
       b.set(idxRef, { category: cat, createdAt: serverTimestamp(), status: 'open' });
@@ -48,7 +55,7 @@ function init() {
       await b.commit();
       try { localStorage.setItem(lastKey, String(Date.now())); if ($('#f-remember').checked) localStorage.setItem('jmk-cs-receipt', receipt); } catch (e) { /* 저장소 막힘 */ }
       form.hidden = true; done.hidden = false; $('#sp-receipt').textContent = showReceipt(receipt); $('#sp-receipt').dataset.v = receipt;
-      listLoaded = false; form.reset(); done.focus();
+      listLoaded = false; form.reset(); if (cs) $('#f-title').value = tag(); done.focus();
     } catch (e) { setErr(err, e && e.code === 'permission-denied' ? T('등록하지 못했습니다. 1분 안에 연속으로 올렸거나 입력값이 규칙에 맞지 않을 수 있습니다.', 'Could not submit. You may have posted again within a minute, or an input is out of range.') : errText(e)); }
     btn.disabled = false;
   });

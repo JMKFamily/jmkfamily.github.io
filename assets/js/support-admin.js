@@ -1,6 +1,6 @@
 // /support/admin/ 화면: 운영자 로그인(구글), 목록(표), 답변, 삭제. 권한은 화면이 아니라 보안 규칙이 정합니다.
 // ?mock 를 붙이면 로그인·접속 없이 모의 데이터 몇 건으로 화면만 그립니다(화면 점검용, 쓰기 없음).
-import { adminEnabled, T, $, onLang, catName, statusName, fmtDate, firebase, errText } from './support-core.js';
+import { adminEnabled, T, $, onLang, catName, statusName, fmtDate, firebase, errText, stateRows } from './support-core.js';
 
 const off = $('#ad-off'), app = $('#ad-app');
 const mock = new URLSearchParams(location.search).has('mock') && /^(localhost|127.0.0.1)$/.test(location.hostname);
@@ -23,7 +23,7 @@ async function init() {
   const ts = (d) => ({ toDate: () => new Date(Date.now() - d * 864e5) });
   const NOTE = 'translation-ko', notes = new Map(), trFail = new Map(), mockNoApi = mock && new URLSearchParams(location.search).has('noapi');
   const MOCK = [
-    { id: 'm1', category: 'bug', title: '게임이 로딩 화면에서 멈춰요', body: '웹에서 열면 로딩 화면에서 진행이 안 됩니다.\n크롬 최신 버전입니다.', email: 'player1@example.com', status: 'open', createdAt: ts(0), indexId: 'x1' },
+    { id: 'm1', category: 'bug', title: '게임이 로딩 화면에서 멈춰요', body: '웹에서 열면 로딩 화면에서 진행이 안 됩니다.\n크롬 최신 버전입니다.', email: 'player1@example.com', status: 'open', createdAt: ts(0), indexId: 'x1', state: JSON.stringify({ v: 1, app: 'chainblock', ver: '1.25 (57)', guest: 'G4821', lvl: 37, gems: 120, adfree: 0, signin: 'google', os: 'Android 14', model: 'SM-S918N', ram: 7680, scr: '1080x2400', err: '<img src=x onerror=alert(1)>' }) },
     { id: 'm2', category: 'suggestion', title: '초반 난이도 조절 요청', body: '초반 웨이브가 조금 어려워요.', status: 'answered', createdAt: ts(1), repliedAt: ts(0), reply: '확인했어요. 다음 업데이트에서 조정하겠습니다.', indexId: 'x2' },
     { id: 'm3', category: 'payment', title: '결제 내역이 보이지 않습니다', body: '어제 결제한 내역이 보이지 않습니다. 확인 부탁드립니다.', status: 'open', createdAt: ts(2), indexId: 'x3' },
     { id: 'm4', category: 'other', title: '광고 제거 방법 문의', body: '광고를 끄는 방법이 있나요?', status: 'answered', createdAt: ts(5), repliedAt: ts(4), reply: '현재는 광고 제거 기능이 없습니다.', indexId: 'x4' },
@@ -96,6 +96,10 @@ async function init() {
     const meta = el('div', 'adm-meta'); meta.append(badge(r.status), el('span', null, catName(r.category)), el('span', null, T('등록 ', 'Posted ') + fmtDate(r.createdAt)));
     if (r.repliedAt) meta.append(el('span', null, T('답변 ', 'Replied ') + fmtDate(r.repliedAt)));
     p.append(meta, trBlock(r));
+    if (typeof r.state === 'string' && r.state) {   // 게임에서 넘어온 상태: 운영자만, 글자로만(textContent) 표시
+      const st = el('div', 'adm-state'); st.append(el('p', 'adm-label', T('기기·게임 상태 (글쓴이에게는 보이지 않음. 주소로 넘어온 값이라 누구나 꾸밀 수 있어 본인 확인에 쓰지 않음)', 'Device and game status (hidden from the sender. It comes from the link and anyone can alter it, so do not use it to verify identity)')));
+      const dl = el('dl', 'adm-state__list'); for (const [k, v] of stateRows(r.state)) dl.append(el('dt', null, k), el('dd', null, v)); st.append(dl); p.append(st);
+    }
     if (r.email) { const row = el('div', 'adm-kv'); const note = el('span', 'adm-note'); row.append(el('span', 'adm-kv__k', T('답변 받을 이메일', 'Reply email')), el('span', 'adm-kv__v', r.email), copyBtn(() => r.email, (m) => { note.textContent = m; }), note); p.append(row); }
     const lab = el('label', 'adm-label', T('답변', 'Reply')); const ta = el('textarea', 'adm-input'); ta.maxLength = 2000; ta.value = r.reply || ''; ta.rows = 5; ta.id = 'rp-' + r.id; lab.htmlFor = ta.id;
     const acts = el('div', 'adm-actions');

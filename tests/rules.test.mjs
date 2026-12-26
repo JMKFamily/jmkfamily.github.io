@@ -19,10 +19,10 @@ const anon = (uid) => env.authenticatedContext(uid, { firebase: { sign_in_provid
 const op = () => env.authenticatedContext(OP).firestore();
 const base = () => ({ category: 'bug', title: '제목', body: '내용', status: 'open', createdAt: serverTimestamp(), indexId: IID });
 // 글 + 목록 + rate를 한 묶음으로 등록
-function submit(db, uid, over = {}, id = TID) {
+function submit(db, uid, over = {}, id = TID, iid = IID) {
   const b = writeBatch(db);
   b.set(doc(db, 'tickets', id), { ...base(), ...over });
-  b.set(doc(db, 'ticket_index', IID), { category: 'bug', createdAt: serverTimestamp(), status: 'open' });
+  b.set(doc(db, 'ticket_index', iid), { category: 'bug', createdAt: serverTimestamp(), status: 'open' });
   b.set(doc(db, 'rate', uid), { lastAt: serverTimestamp() });
   return b.commit();
 }
@@ -149,4 +149,16 @@ test('10. 노트 필드 제한: 정해진 5개만, 이름은 translation-ko만, 
   await assertFails(setDoc(doc(o, ...NOTE_PATH), note({ srcLang: 'e' })));
   await assertFails(setDoc(doc(o, ...NOTE_PATH), note({ title: 5 })));
   await assertSucceeds(setDoc(doc(o, ...NOTE_PATH), note({ title: 'x'.repeat(400), body: 'x'.repeat(8000) })));
+});
+
+test('11. 게임 상태(state): 2,000자 이하 글자만, 만들 때만, 글쓴이는 나중에 고치지 못함', async () => {
+  const st = JSON.stringify({ v: 1, app: 'chainblock', guest: 'G1234', lvl: 12 });
+  await assertSucceeds(submit(anon('s1'), 's1', { state: st }));
+  await assertFails(updateDoc(doc(anon('s1'), 'tickets', TID), { state: '{"v":1}' }));
+  await assertFails(submit(anon('s2'), 's2', { state: 'x'.repeat(2001) }, 'd'.repeat(64)));
+  await assertFails(submit(anon('s3'), 's3', { state: { v: 1 } }, 'e'.repeat(64)));
+  await assertFails(submit(anon('s4'), 's4', { state: '' }, 'f'.repeat(64)));
+  await assertSucceeds(submit(anon('s5'), 's5', { state: 'x'.repeat(2000) }, '1'.repeat(64), 'j'.repeat(20)));
+  await assertSucceeds(submit(anon('s6'), 's6', {}, '2'.repeat(64), 'k'.repeat(20))); // 상태 없는 웹 문의도 그대로
+  await assertSucceeds(updateDoc(doc(op(), 'tickets', TID), { reply: '답변', status: 'answered', repliedAt: serverTimestamp() }));
 });

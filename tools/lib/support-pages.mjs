@@ -27,6 +27,8 @@ export function supportPages() {
       </div>
 
       <div data-panel="new" class="support-panel">
+        <p id="sp-state" class="notice notice--state" hidden>${L('기기와 게임 상태를 함께 보내요.', 'Your device and game status will be sent too.')}</p>
+        <p id="sp-webnote" class="notice">${L('게임 안 설정의 문의하기로 보내 주시면 더 자세히 살펴볼 수 있어요.', 'Contact us from Settings in the game and we can look into it in more detail.')}</p>
         <form id="sp-form" class="form" novalidate autocomplete="off">
           ${field('f-cat', '유형', 'Type', `<select class="form__input" id="f-cat">${catOptions}</select>`)}
           ${field('f-title', '제목', 'Title', '<input class="form__input" id="f-title" type="text" maxlength="80" required>', '80자 이하', '80 characters or fewer')}
@@ -35,7 +37,7 @@ export function supportPages() {
           ${field('f-email', '답변 받을 이메일 (선택)', 'Email for a reply (optional)', '<input class="form__input" id="f-email" type="email" maxlength="120" autocomplete="email">', '적지 않아도 이 게시판에서 답변을 볼 수 있어요.', 'You can read the reply here even without it.')}
           <div class="u-hp" aria-hidden="true"><label for="f-hp">Website</label><input id="f-hp" type="text" tabindex="-1" autocomplete="off"></div>
           <label class="form__check"><input id="f-remember" type="checkbox"> <span>${L('이 브라우저에 접수 번호 기억하기 (비밀번호는 저장하지 않아요)', 'Remember the receipt number on this browser (the password is never stored)')}</span></label>
-          <p class="form__hint">${L('수집하는 정보: 유형·제목·내용, (적었다면) 이메일. 비밀번호와 접수 번호는 저장하지 않고 열람용 해시만 남습니다. 자세한 내용은', 'We collect the type, title, message and, if you give it, your email. The password and receipt number are not stored, only a hash used to find your message. See the')} <a href="/privacy.html">${L('개인정보처리방침', 'Privacy Policy')}</a>.</p>
+          <p class="form__hint">${L('수집하는 정보: 유형·제목·내용, (적었다면) 이메일. 게임에서 보낸 문의는 게임과 기기 상태도 함께 받습니다. 비밀번호와 접수 번호는 저장하지 않고 열람용 해시만 남습니다. 자세한 내용은', 'We collect the type, title, message and, if you give it, your email. Messages sent from a game also include the game and device status. The password and receipt number are not stored, only a hash used to find your message. See the')} <a href="/privacy.html">${L('개인정보처리방침', 'Privacy Policy')}</a>.</p>
           <p id="sp-err" class="form__error" role="alert" hidden></p>
           <button class="btn btn--play" type="submit">${L('접수하기', 'Submit')}</button>
         </form>

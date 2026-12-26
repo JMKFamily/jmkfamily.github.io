@@ -131,3 +131,10 @@ code.adm-kv__v { font: 12px/1.5 ui-monospace, Consolas, monospace; padding: 2px 
 .adm-orig summary { min-height: 40px; display: flex; align-items: center; cursor: pointer; color: var(--ink2); font-size: 13px; }
 .adm-orig[open] { padding-bottom: 12px; display: grid; gap: 6px; }
 .adm-orig p { margin: 0; }
+
+/* 게임에서 넘어온 상태: 운영자만, 글자로만 표시 */
+.adm-state { margin-top: 16px; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg); }
+.adm-state .adm-label { margin: 0; }
+.adm-state__list { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 8px 0 0; font-size: 14px; line-height: 1.5; }
+.adm-state__list dt { color: var(--ink2); }
+.adm-state__list dd { margin: 0; overflow-wrap: anywhere; font-family: ui-monospace, Consolas, monospace; }
