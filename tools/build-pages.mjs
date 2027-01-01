@@ -243,37 +243,33 @@ const csCard = (cls = '', style = '') => !CS_ON ? '' : `<a class="game-card${cls
         </div>
       </a>`;
 
-// ---------- 앱 프로젝트: 스핀매치, 체인블록 — 공개된 플레이·스토어 주소가 없어 링크 없는 카드 ----------
-// 이름·소개·상태는 이 APPS 한 곳에서 고칩니다(홈 소개 문구와 메타·OG 설명도 여기 이름을 씀). 약관·정책 문서 속 이름은 gamehub legal/*.md에서 따로 고칩니다.
-// 카드 그림 원본은 tools/game-assets.json의 tickringArt·chainblockArt에서 관리하고, 바뀌면 node tools/make-tickring-card.mjs [tickring|chainblock]
-const APPS = {
-  spinmatch: {
-    art: '/assets/games/tickring', name: ['스핀매치', 'Spin Match'], status: ['내부 테스트 중', 'Internal testing'],
-    desc: ['회전판을 좌우로 돌려 같은 숫자 코인 세 개를 합치는 퍼즐입니다. Google 계정으로 로그인하면 진행을 이어 할 수 있습니다.', 'Turn the wheel left or right and merge three coins with the same number. Sign in with Google to carry on your progress.'],
-    alt: ['초록 바닥 위 나무 회전판과 숫자 동전이 보이는 스핀매치 화면 3장(레벨 3, 회전판이 두 개인 레벨 11, 클리어 화면)', 'Three Spin Match screens: a wooden wheel with numbered coins on a green board at level 3, level 11 with two wheels, and the level clear screen'],
-  },
-  chainblock: {
-    art: '/assets/games/chainblock', name: ['체인블록', 'Chain Block'], status: ['개발 중', 'In development'], // 영어 이름은 바뀔 수 있음
-    desc: ['하나를 밀면 같은 색 블록이 함께 움직이는 퍼즐입니다. 같은 색을 모두 출구 앞에 맞추면 돌처럼 부서지며 사라집니다.', 'Slide one block and every block of that color moves with it. Line them all up at their exits and they shatter like stone.'],
-    note: ['개발 중 화면', 'Work in progress'], // 카드 그림 위 작은 표시. 출시하면 이 줄을 지움
-    alt: ['체인블록 개발 중 화면 3장: 파란 블록이 출구 앞에서 부서지는 레벨 8, 파란 판 위에 빨강·노랑·파랑 블록이 놓인 레벨 11, 체인블록 제목 화면', 'Three screens from the block puzzle in development: blue blocks shattering at their exits on level 8, level 11 with red, yellow and blue blocks on a blue board, and the Korean title screen'],
-  },
-};
-const appOn = (g) => existsSync(join(SITE, g.art.slice(1), 'card-1280.webp'));
-const appCard = (g, cls = '', style = '') => !appOn(g) ? '' : `<div class="game-card${cls}"${style}>
-        <div class="game-card__art">${img(`${g.art}/card-1280.webp`, 1280, 720, { alt: g.alt[0], altEn: g.alt[1], srcset: [1280, 960, 480].map((w) => `${g.art}/card-${w}.webp ${w}w`).join(', '), sizes: SLOTS.card.main.sizes })}${g.note ? `<span class="game-card__note">${L(...g.note)}</span>` : ''}</div>
+// ---------- 앱 게임(모두 내부 테스트 중, 출시 전) — 스토어 주소가 아직 없어 링크 없는 카드 ----------
+// 이름, 소개, 그림 설명은 tools/game-assets.json의 apps 한 곳에서 고칩니다. 순서가 화면 순서이고 앞의 둘이 홈 대표 게임입니다.
+// 소개는 스토어 글을 기준으로 사실만 씁니다. 약관, 정책 문서 속 이름은 gamehub legal/*.md에서 따로 고칩니다.
+// 카드 그림(card-*.webp)과 아이콘(icon-192.webp)은 같은 항목의 key로 node tools/make-tickring-card.mjs <key> 가 만듭니다(새로 그리는 것 없음).
+const APPS = JSON.parse(readFileSync(join(SITE, 'tools/game-assets.json'), 'utf8')).apps;
+const hasCard = (g) => existsSync(join(SITE, g.art.slice(1), 'card-1280.webp')); // 게임 화면 카드가 아직 없으면 아이콘 목록에만 나옴
+const APP_STATUS = ['내부 테스트 중', 'Internal testing'];
+const appIcon = (g, size) => !existsSync(join(SITE, g.art.slice(1), 'icon-192.webp')) ? '' : `<img class="app-icon" src="${g.art}/icon-192.webp" alt="" width="${size}" height="${size}" loading="lazy" decoding="async">`;
+const appCard = (g, cls = '', style = '') => `<div class="game-card${cls}"${style}>
+        <div class="game-card__art">${img(`${g.art}/card-1280.webp`, 1280, 720, { alt: g.alt[0], altEn: g.alt[1], srcset: [1280, 960, 480].map((w) => `${g.art}/card-${w}.webp ${w}w`).join(', '), sizes: SLOTS.card.main.sizes })}</div>
         <div class="game-card__body">
-          <h3 class="game-card__title">${L(...g.name)}</h3>
+          <div class="game-card__head">${appIcon(g, 64)}<h3 class="game-card__title">${L(...g.name)}</h3></div>
           <p class="game-card__desc">${L(...g.desc)}</p>
-          <p class="tag-list"><span class="tag">${L(...g.status)}</span><span class="tag">${L('퍼즐', 'Puzzle')}</span></p>
+          <p class="tag-list"><span class="tag">${L(...APP_STATUS)}</span><span class="tag">${L(...g.genre)}</span></p>
         </div>
       </div>`;
-const { spinmatch: SM, chainblock: CB } = APPS;
+const appMini = (g) => `<li class="game-mini">${appIcon(g, 56)}<span class="game-mini__text"><span class="game-mini__name">${L(...g.name)}</span><span class="game-mini__desc">${L(...g.short)}</span><span class="game-mini__status">${L(...APP_STATUS)}</span></span></li>`;
+const miniList = (list, cls = '') => !list.length ? '' : `<ul class="game-minis${cls}">
+      ${list.map(appMini).join('\n      ')}
+    </ul>`;
+const FEATURED = APPS.slice(0, 2);
+const listKo = APPS.map((g) => g.name[0]), listEn = APPS.map((g) => g.name[1]);
 
 const gameGrid = () => `<div class="game-grid">
-      ${LEGACY_ON ? featuredCard(L(...GENRE), ' enter', ' style="--d:120ms"') : ''}${RP_ON ? '\n      ' + rpCard(' enter', ' style="--d:140ms"') : ''}${CS_ON ? '\n      ' + csCard(' enter', ' style="--d:150ms"') : ''}
-      ${appCard(SM, ' enter', ' style="--d:160ms"')}
-      ${appCard(CB, ' enter', ' style="--d:170ms"')}${!LEGACY_ON ? '' : SOON.map(([n, ko, en], i) => `<div class="game-soon enter" style="--d:160ms;--i:${i}">
+      ${LEGACY_ON ? featuredCard(L(...GENRE), ' enter', ' style="--d:120ms"') : ''}${RP_ON ? '\n      ' + rpCard(' enter', ' style="--d:140ms"') : ''}
+      ${APPS.filter(hasCard).map((g, i) => appCard(g, ' enter', ` style="--d:${120 + i * 10}ms"`)).join('\n      ')}
+      ${miniList(APPS.filter((g) => !hasCard(g)), ' enter')}${CS_ON ? '\n      ' + csCard(' enter', ' style="--d:200ms"') : ''}${!LEGACY_ON ? '' : SOON.map(([n, ko, en], i) => `<div class="game-soon enter" style="--d:160ms;--i:${i}">
         <span class="game-soon__name">${n}</span>
         <span class="game-soon__genre">${L(ko, en)}</span>
         <span class="game-soon__badge">${L('준비 중', 'In the works')}</span>
@@ -303,8 +299,8 @@ const playBand = (related = '') => `<section class="section section--band play-b
 const GAME_DESC_KO = '외계인의 습격을 막아 내는 분대 슈팅 게임, GunDraw. 총의 등급을 뽑아 분대를 키우고 몰려오는 외계인 무리를 막아 내세요. Google Play 출시 예정.';
 const GAME_DESC_EN = 'GunDraw is a squad shooter about stopping an alien invasion. Roll gun grades, power up your squad and hold back the alien horde. Coming to Google Play.';
 const GAME_OG = ORIGIN + '/assets/games/gundraw/og-1200x630.jpg';
-const HOME_DESC_KO = `JmkFamily는 AI와 함께 게임을 만드는 개인 개발자입니다. 지금은 숫자 퍼즐 ${SM.name[0]}, 색깔 블록 퍼즐 ${CB.name[0]}, 웹에서 해 볼 수 있는 코인 정렬 퍼즐 코인 스택을 만들고 있습니다.`;
-const HOME_DESC_EN = `JmkFamily is a solo developer making games with AI, currently working on ${SM.name[1]}, a number puzzle, ${CB.name[1]}, a color block puzzle, and Coin Stack, a coin-sorting puzzle you can play on the web.`;
+const HOME_DESC_KO = `JmkFamily는 AI와 함께 게임을 만드는 개인 개발자입니다. 지금 내부 테스트하고 있는 게임은 ${listKo.join(', ')}입니다.`;
+const HOME_DESC_EN = `JmkFamily is a solo developer making games with AI. ${listEn.slice(0, -1).join(', ')} and ${listEn[listEn.length - 1]} are now in internal testing.`;
 
 const brandHero = () => {
   const vis = visual('banner', HERO_ALT);
@@ -314,7 +310,7 @@ const brandHero = () => {
       <img class="hero__mark" src="/assets/brand/jmkfamily-symbol.svg" alt="" width="136" height="136">
       <p class="hero__tag">JmkFamily</p>
       <h1 class="hero__title">${L('재미있는<br>게임을 만듭니다.', 'I make<br>fun games.')}</h1>
-      <p class="hero__lead">${L('JmkFamily는 AI와 함께 게임을 만드는 개인 개발자입니다. 지금은 퍼즐 게임 ' + SM.name[0] + ', ' + CB.name[0] + ' 등을 만들고 있습니다.', 'JmkFamily is a solo developer who makes games with AI. Puzzle games ' + SM.name[1] + ' and ' + CB.name[1] + ' are among those in the works.')}</p>
+      <p class="hero__lead">${L(`JmkFamily는 AI와 함께 게임을 만드는 개인 개발자입니다. 지금은 ${FEATURED[0].name[0]}, ${FEATURED[1].name[0]}을 비롯한 게임 ${APPS.length}개를 내부 테스트하고 있습니다.`, `JmkFamily is a solo developer who makes games with AI. ${FEATURED[0].name[1]}, ${FEATURED[1].name[1]} and ${APPS.length - 2} more games are now in internal testing.`)}</p>
       <div class="hero__cta">
         <a class="btn btn--play" href="/games/">${L('게임 보기', 'See the games')}</a>
         <a class="text-link" href="/contact/">${L('문의하기 ›', 'Contact ›')}</a>
@@ -346,10 +342,10 @@ const featuredBlock = () => `<section class="section" id="featured">
       <h2 class="section__title">${L('지금 만들고 있는 게임', 'What I am making now')}</h2>
     </header>
     <div class="game-grid game-grid--featured reveal">
-      ${!LEGACY_ON ? '' : featuredCard(L('총의 등급을 뽑아 분대를 키우고, 몰려오는 외계인 무리를 막아 내는 게임', 'Roll gun grades, power up your squad and hold back the alien horde.'))}${RP_ON ? '\n      ' + rpCard() : ''}${CS_ON ? '\n      ' + csCard() : ''}
-      ${appCard(SM)}
-      ${appCard(CB)}
+      ${!LEGACY_ON ? '' : featuredCard(L('총의 등급을 뽑아 분대를 키우고, 몰려오는 외계인 무리를 막아 내는 게임', 'Roll gun grades, power up your squad and hold back the alien horde.'))}${RP_ON ? '\n      ' + rpCard() : ''}
+      ${FEATURED.filter(hasCard).map((g) => appCard(g)).join('\n      ')}
     </div>
+    ${miniList(APPS.filter((g) => !(FEATURED.includes(g) && hasCard(g))), ' reveal')}
     <p class="hero__cta">
       ${LEGACY_ON && GD_STORE ? gdStore() : ''}${RP_ON ? `
       <a class="btn btn--ghost" href="${RP.play}" rel="noopener">${L('RedPill 데모 체험', 'Try the RedPill demo')}</a>${RP.full ? '\n      ' + rpFull() : ''}` : ''}
@@ -374,7 +370,7 @@ write('index.html', layout({
 // ---------- 게임 목록 ----------
 write('games/index.html', layout({
   path: '/games/', current: 'games', titleKo: '게임 — JmkFamily', titleEn: 'Games — JmkFamily', descKo: 'JmkFamily가 만든 게임 목록.', descEn: 'Games by JmkFamily.',
-  body: `${pageHead(L('게임', 'Games'), L('JmkFamily의 게임', 'Games by JmkFamily'), L('지금 해 볼 수 있는 게임과 준비 중인 게임을 모았습니다.', 'Games you can play now, and games in the works.'))}
+  body: `${pageHead(L('게임', 'Games'), L('JmkFamily의 게임', 'Games by JmkFamily'), L('내부 테스트 중인 게임과 웹에서 해 볼 수 있는 게임을 모았습니다.', 'Games in internal testing, and one you can play on the web.'))}
 <section class="section section--tight">
   <div class="wrap">
     ${gameGrid()}
