@@ -83,7 +83,7 @@ var DIGEST_AT = 5;        // 한 번에 이만큼 넘게 오면 한 통으로 �
 var LOW_QUOTA = 20;       // 남은 하루 한도가 이 아래면 한 통으로 묶음
 var KEEP_IDS = 300;       // 기억해 두는 보낸 글 번호 수
 
-var GAMES = { chainblock: '체인블록', linkthebomb: '링크 크래시', slidecrash: '웨이파인더', wayfinder: '웨이파인더', hero21: '21용사',
+var GAMES = { chainblock: '체인블록', linkthebomb: '링크 크래시', slidecrash: 'Slap the Arrow', wayfinder: 'Slap the Arrow', hero21: '21용사',
   sneakytower: '조용한 타워', quiettower: '조용한 타워', paperfold: '종이접기 퍼즐', whirlpool: '소용돌이 키우기' };
 var CATEGORIES = { bug: '버그·오류', account: '계정·데이터', payment: '결제', suggestion: '건의', privacy: '개인정보', other: '기타' };
 var LABELS = { app: '게임', ver: '앱 버전', pkg: '패키지', shell: '셸 버전', store: '설치 경로', guest: '게스트 번호', signin: '로그인',

@@ -58,7 +58,7 @@ export const errText = (e) => (e && e.code === 'permission-denied') ? T('권한�
 // 형식(공용 셸 팀과 맞춤): 한 단계 객체, 키 [a-z0-9_]{1,16} 최대 40개, 값은 120자 이하 문자열 또는 유한한 숫자.
 // 필수 v=1, app=[a-z0-9]{2,24}. 검사를 통과한 값만 다시 JSON으로 만들어(2,000자 이하) 글과 함께 저장합니다.
 // 키는 셸의 game_id(패키지 끝 이름과 다를 수 있음). 모르는 값은 그대로 보여 줌.
-export const GAMES = { chainblock: ['체인블록', 'Chain Block'], linkthebomb: ['링크 크래시', 'Link the Bomb'], slidecrash: ['웨이파인더', 'Wayfinder'], hero21: ['21용사', '21Hero'], sneakytower: ['조용한 타워', 'Sneaky Tower'], paperfold: ['종이접기 퍼즐', 'Fold Shelf'], whirlpool: ['소용돌이 키우기', 'Guuuuulp!'] };
+export const GAMES = { chainblock: ['체인블록', 'Chain Block'], linkthebomb: ['링크 크래시', 'Link the Bomb'], slidecrash: ['Slap the Arrow', 'Slap the Arrow'], hero21: ['21용사', '21Hero'], sneakytower: ['조용한 타워', 'Sneaky Tower'], paperfold: ['종이접기 퍼즐', 'Fold Shelf'], whirlpool: ['소용돌이 키우기', 'Guuuuulp!'] };
 export const gameName = (app) => (GAMES[app] ? T(...GAMES[app]) : app);
 export const STATE_MAX = 2000;
 export function parseCsState(hash) {
