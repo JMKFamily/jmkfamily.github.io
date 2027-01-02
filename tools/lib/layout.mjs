@@ -63,8 +63,8 @@ ${robots ? `<meta name="robots" content="${robots}">\n` : ''}${canonical ? `<lin
 <header class="site-header" data-js="site-header">
   <div class="wrap site-header__in">
     <a class="site-header__logo" href="/" aria-label="JmkFamilyGames 홈" data-en-label="JmkFamilyGames home">
-      <img class="site-header__brand logo-light" src="/assets/brand/jfg-lockup.svg" alt="" width="1379" height="400">
-      <img class="site-header__brand logo-dark" src="/assets/brand/jfg-lockup-dark.svg" alt="" width="1379" height="400" aria-hidden="true">
+      <img class="site-header__brand logo-light" src="/assets/brand/jfg-lockup.svg" alt="" width="1368" height="400">
+      <img class="site-header__brand logo-dark" src="/assets/brand/jfg-lockup-dark.svg" alt="" width="1368" height="400" aria-hidden="true">
     </a>
     <nav class="site-nav" id="site-nav" aria-label="주 메뉴" data-en-label="Main menu" data-js="site-nav">
         ${nav}
@@ -95,8 +95,8 @@ ${body}
     </ul>
     <div class="site-footer__end">
       <p class="site-footer__copy">© 2026-2027 JmkFamilyGames<br><a href="mailto:${EMAIL}">${EMAIL}</a></p>
-      <img class="site-footer__logo logo-light" src="/assets/brand/jfg-lockup.svg" alt="JmkFamilyGames" width="1379" height="400" loading="lazy">
-      <img class="site-footer__logo logo-dark" src="/assets/brand/jfg-lockup-dark.svg" alt="" width="1379" height="400" loading="lazy" aria-hidden="true">
+      <img class="site-footer__logo logo-light" src="/assets/brand/jfg-lockup.svg" alt="JmkFamilyGames" width="1368" height="400" loading="lazy">
+      <img class="site-footer__logo logo-dark" src="/assets/brand/jfg-lockup-dark.svg" alt="" width="1368" height="400" loading="lazy" aria-hidden="true">
     </div>
   </div>
 </footer>
