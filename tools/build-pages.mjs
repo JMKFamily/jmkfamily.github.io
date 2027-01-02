@@ -6,7 +6,7 @@ import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { privacyBody } from './lib/privacy-body.mjs';
 import { supportPages } from './lib/support-pages.mjs';
-import { layout, pageHead, L, img, ORIGIN, EMAIL } from './lib/layout.mjs';
+import { escAttr, layout, pageHead, L, img, ORIGIN, EMAIL } from './lib/layout.mjs';
 import { REDPILL, missing as rpMissing } from './lib/redpill.mjs';
 import { STORIES, hasStory, storySrc, parseScreenplay } from './lib/screenplay.mjs';
 
@@ -230,19 +230,6 @@ const rpCard = (cls = '', style = '') => !RP_ON ? '' : `<a class="game-card game
         </div>
       </a>`;
 
-// ---------- 코인 스택(웹 게임, 개발 중) — gamehub Pages에 게시된 빌드로 바로 연결. 카드 그림은 Unity 웹 빌드 실제 게임 화면 캡처(전체 화면·판 확대)를 합친 것 ----------
-const CS = { play: 'https://jmkfamily.github.io/gamehub/games/coinstack/unity/', art: '/assets/games/coinstack' };
-const CS_ON = existsSync(join(SITE, 'assets/games/coinstack/card-1280.webp'));
-const csCard = (cls = '', style = '') => !CS_ON ? '' : `<a class="game-card${cls}" href="${CS.play}" rel="noopener"${style}>
-        <div class="game-card__art">${img(`${CS.art}/card-1280.webp`, 1280, 720, { alt: '나무 판에 숫자 코인이 쌓여 있고 안경 쓴 너구리 상인이 같은 코인을 모으라고 알려 주는 코인 스택 게임 화면', altEn: 'Coin Stack gameplay: numbered coin stacks on a wooden board, with a raccoon merchant in glasses telling you to gather matching coins', srcset: [1280, 960, 480].map((w) => `${CS.art}/card-${w}.webp ${w}w`).join(', '), sizes: SLOTS.card.main.sizes })}</div>
-        <div class="game-card__body">
-          <h3 class="game-card__title">${L('코인 스택 (개발 중)', 'Coin Stack (in development)')}</h3>
-          <p class="game-card__desc">${L('같은 숫자 코인을 한 칸에 10개 모으면 다음 숫자로 합쳐지는 코인 정렬 퍼즐입니다.', 'A coin-sorting puzzle: gather ten coins of the same number in one slot and they merge into the next number.')}</p>
-          <p class="tag-list"><span class="tag tag--web">${L('웹에서 플레이', 'Play on the web')}</span><span class="tag">${L('퍼즐', 'Puzzle')}</span></p>
-          <span class="game-card__more text-link">${L('바로 플레이 ›', 'Play now ›')}</span>
-        </div>
-      </a>`;
-
 // ---------- 앱 게임(모두 내부 테스트 중, 출시 전) — 스토어 주소가 아직 없어 링크 없는 카드 ----------
 // 이름, 소개, 그림 설명은 tools/game-assets.json의 apps 한 곳에서 고칩니다. 순서가 화면 순서이고 앞의 둘이 홈 대표 게임입니다.
 // 소개는 스토어 글을 기준으로 사실만 씁니다. 약관, 정책 문서 속 이름은 gamehub legal/*.md에서 따로 고칩니다.
@@ -251,7 +238,7 @@ const APPS = JSON.parse(readFileSync(join(SITE, 'tools/game-assets.json'), 'utf8
 const hasCard = (g) => existsSync(join(SITE, g.art.slice(1), 'card-1280.webp')); // 게임 화면 카드가 아직 없으면 아이콘 목록에만 나옴
 const APP_STATUS = ['내부 테스트 중', 'Internal testing'];
 const appIcon = (g, size) => !existsSync(join(SITE, g.art.slice(1), 'icon-192.webp')) ? '' : `<img class="app-icon" src="${g.art}/icon-192.webp" alt="" width="${size}" height="${size}" loading="lazy" decoding="async">`;
-const appCard = (g, cls = '', style = '') => `<div class="game-card${cls}"${style}>
+const appCard = (g, cls = '', style = '') => `<div class="game-card${cls}" id="${g.key}"${style}>
         <div class="game-card__art">${img(`${g.art}/card-1280.webp`, 1280, 720, { alt: g.alt[0], altEn: g.alt[1], srcset: [1280, 960, 480].map((w) => `${g.art}/card-${w}.webp ${w}w`).join(', '), sizes: SLOTS.card.main.sizes })}</div>
         <div class="game-card__body">
           <div class="game-card__head">${appIcon(g, 64)}<h3 class="game-card__title">${L(...g.name)}</h3></div>
@@ -269,7 +256,7 @@ const listKo = APPS.map((g) => g.name[0]), listEn = APPS.map((g) => g.name[1]);
 const gameGrid = () => `<div class="game-grid">
       ${LEGACY_ON ? featuredCard(L(...GENRE), ' enter', ' style="--d:120ms"') : ''}${RP_ON ? '\n      ' + rpCard(' enter', ' style="--d:140ms"') : ''}
       ${APPS.filter(hasCard).map((g, i) => appCard(g, ' enter', ` style="--d:${120 + i * 10}ms"`)).join('\n      ')}
-      ${miniList(APPS.filter((g) => !hasCard(g)), ' enter')}${CS_ON ? '\n      ' + csCard(' enter', ' style="--d:200ms"') : ''}${!LEGACY_ON ? '' : SOON.map(([n, ko, en], i) => `<div class="game-soon enter" style="--d:160ms;--i:${i}">
+      ${miniList(APPS.filter((g) => !hasCard(g)), ' enter')}${!LEGACY_ON ? '' : SOON.map(([n, ko, en], i) => `<div class="game-soon enter" style="--d:160ms;--i:${i}">
         <span class="game-soon__name">${n}</span>
         <span class="game-soon__genre">${L(ko, en)}</span>
         <span class="game-soon__badge">${L('준비 중', 'In the works')}</span>
@@ -280,7 +267,7 @@ const gamesBlock = () => `<section class="section">
   <div class="wrap">
     <header class="section__head">
       <p class="section__eyebrow">${L('게임', 'Games')}</p>
-      <h2 class="section__title">${L('JmkFamily의 게임', 'Games by JmkFamily')}</h2>
+      <h2 class="section__title">${L('JmkFamilyGames의 게임', 'Games by JmkFamilyGames')}</h2>
       <p class="section__lead">${L('짧고 손맛 좋은 모바일 게임.', 'Short, tight mobile games.')}</p>
     </header>
     ${gameGrid()}
@@ -299,8 +286,8 @@ const playBand = (related = '') => `<section class="section section--band play-b
 const GAME_DESC_KO = '외계인의 습격을 막아 내는 분대 슈팅 게임, GunDraw. 총의 등급을 뽑아 분대를 키우고 몰려오는 외계인 무리를 막아 내세요. Google Play 출시 예정.';
 const GAME_DESC_EN = 'GunDraw is a squad shooter about stopping an alien invasion. Roll gun grades, power up your squad and hold back the alien horde. Coming to Google Play.';
 const GAME_OG = ORIGIN + '/assets/games/gundraw/og-1200x630.jpg';
-const HOME_DESC_KO = `JmkFamily는 AI와 함께 게임을 만드는 개인 개발자입니다. 지금 내부 테스트하고 있는 게임은 ${listKo.join(', ')}입니다.`;
-const HOME_DESC_EN = `JmkFamily is a solo developer making games with AI. ${listEn.slice(0, -1).join(', ')} and ${listEn[listEn.length - 1]} are now in internal testing.`;
+const HOME_DESC_KO = `JmkFamilyGames는 AI와 함께 게임을 만드는 개인 개발자입니다. 지금 내부 테스트하고 있는 게임은 ${listKo.join(', ')}입니다.`;
+const HOME_DESC_EN = `JmkFamilyGames is a solo developer making games with AI. ${listEn.slice(0, -1).join(', ')} and ${listEn[listEn.length - 1]} are now in internal testing.`;
 
 const brandHero = () => {
   const vis = visual('banner', HERO_ALT);
@@ -308,9 +295,9 @@ const brandHero = () => {
   <div class="wrap hero__in">
     <div class="hero__copy">
       <img class="hero__mark" src="/assets/brand/jmkfamily-symbol.svg" alt="" width="136" height="136">
-      <p class="hero__tag">JmkFamily</p>
+      <p class="hero__tag">JmkFamilyGames</p>
       <h1 class="hero__title">${L('재미있는<br>게임을 만듭니다.', 'I make<br>fun games.')}</h1>
-      <p class="hero__lead">${L(`JmkFamily는 AI와 함께 게임을 만드는 개인 개발자입니다. 지금은 ${FEATURED[0].name[0]}, ${FEATURED[1].name[0]}을 비롯한 게임 ${APPS.length}개를 내부 테스트하고 있습니다.`, `JmkFamily is a solo developer who makes games with AI. ${FEATURED[0].name[1]}, ${FEATURED[1].name[1]} and ${APPS.length - 2} more games are now in internal testing.`)}</p>
+      <p class="hero__lead">${L(`JmkFamilyGames는 AI와 함께 게임을 만드는 개인 개발자입니다. 지금은 ${FEATURED[0].name[0]}, ${FEATURED[1].name[0]}을 비롯한 게임 ${APPS.length}개를 내부 테스트하고 있습니다.`, `JmkFamilyGames is a solo developer who makes games with AI. ${FEATURED[0].name[1]}, ${FEATURED[1].name[1]} and ${APPS.length - 2} more games are now in internal testing.`)}</p>
       <div class="hero__cta">
         <a class="btn btn--play" href="/games/">${L('게임 보기', 'See the games')}</a>
         <a class="text-link" href="/contact/">${L('문의하기 ›', 'Contact ›')}</a>
@@ -362,15 +349,72 @@ const contactBand = () => `<section class="section section--band play-band">
   </div>
 </section>`;
 
+// 2027-01-02 요청자: 메인 화면을 넥슨게임즈처럼(그림 슬라이드, 큰 제목, 로고 모양으로 자른 게임 그림). 채용 구역은 넣지 않음.
+// 슬라이드 그림(wide-ko/en.webp)은 각 게임의 스토어 대표 그림 그대로입니다.
+const wide = (g, l) => existsSync(join(SITE, g.art.slice(1), `wide-${l}.webp`)) ? `${g.art}/wide-${l}.webp` : `${g.art}/wide-ko.webp`;
+const SLIDES = APPS.filter((g) => existsSync(join(SITE, g.art.slice(1), 'wide-ko.webp')));
+const two = (n) => String(n).padStart(2, '0');
+const showBlock = () => `<section class="show" data-js="show" aria-roledescription="carousel" aria-label="게임 소개" data-en-label="Our games">
+  <ul class="show__track" data-js="show-track">
+    ${SLIDES.map((g, i) => `<li class="show__item"><a class="show__link" href="/games/#${g.key}">${['ko', 'en'].map((l) => `<img class="show__img" data-l="${l}" lang="${l}" src="${wide(g, l)}" alt="${escAttr(g.name[l === 'ko' ? 0 : 1])}" width="1024" height="500" ${i ? 'loading="lazy"' : ''} decoding="async" draggable="false">`).join('')}</a></li>`).join('\n    ')}
+  </ul>
+  <div class="wrap show__bar">
+    <div class="show__line" aria-hidden="true"><span class="show__fill" data-js="show-fill"></span></div>
+    <p class="show__count"><b data-js="show-now">01</b> / ${two(SLIDES.length)}</p>
+    <button class="show__btn" type="button" data-js="show-prev" aria-label="이전 게임" data-en-label="Previous game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button>
+    <button class="show__btn" type="button" data-js="show-next" aria-label="다음 게임" data-en-label="Next game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+  </div>
+</section>`;
+
+const sayBlock = () => `<section class="say">
+  <div class="wrap">
+    <h1 class="say__title reveal">Fun Comes First<br>JmkFamilyGames</h1>
+    <div class="say__grid">
+      <div class="say__text reveal">
+        <p>${L('재미를 먼저 만듭니다.<br>규칙은 쉽게, 손맛은 분명하게.', 'Fun comes first.<br>Easy rules, a clear feel in the hand.')}</p>
+        <p>${L('직접 해 보고, 재미있을 때까지<br>고치고 또 고칩니다.', 'Played, fixed, and played again<br>until it is fun.')}</p>
+        <p>${L('JmkFamilyGames는 AI와 함께<br>게임을 만드는 개인 개발자입니다.', 'JmkFamilyGames is a solo developer<br>making games with AI.')}</p>
+      </div>
+      ${emblemArt()}
+    </div>
+  </div>
+</section>`;
+
+// 로고 세 면 안에 게임 그림을 넣음. 모양은 assets/brand/emblem.json(로고 윤곽)에서 그대로 가져옴
+const emblemArt = () => {
+  const e = JSON.parse(readFileSync(join(SITE, 'assets/brand/emblem.json'), 'utf8'));
+  return `<svg class="say__art reveal" viewBox="0 0 ${e.w} ${e.h}" role="img" aria-label="JmkFamilyGames 로고 모양 안에 담긴 게임 그림" data-en-label="Game art inside the JmkFamilyGames logo shape">
+        <defs>${e.parts.map((p, i) => `<clipPath id="em${i}"><path d="${p.d}"/></clipPath>`).join('')}</defs>
+        ${e.parts.map((p, i) => `<g clip-path="url(#em${i})"><image href="/assets/games/${p.game}/wide-ko.webp" x="${p.x}" y="${p.y}" width="${p.iw}" height="${p.ih}" preserveAspectRatio="xMidYMid slice"/></g>`).join('\n        ')}
+      </svg>`;
+};
+
+const listBlock = () => `<section class="games-home">
+  <div class="wrap">
+    <div class="games-home__head"><h2 class="big-title">Games</h2><a class="more-link" href="/games/">${L('전체 보기', 'View all')}</a></div>
+    <ul class="games-home__grid">
+      ${APPS.map((g) => `<li><a class="gh" href="/games/#${g.key}">${appIcon(g, 72)}<span class="gh__text"><b class="gh__name">${L(...g.name)}</b><span class="gh__genre">${L(...g.genre)}</span></span></a></li>`).join('\n      ')}
+    </ul>
+    <p class="games-home__note">${L('모두 내부 테스트를 하고 있고, 출시를 준비하고 있습니다.', 'All of them are in internal testing, getting ready for release.')}</p>
+  </div>
+</section>`;
+
+const askBlock = () => `<section class="ask">
+  <div class="wrap ask__in">
+    <div><h2 class="big-title">Contact</h2><p class="ask__lead">${L('게임을 하다 궁금한 점이 생기면 알려 주세요.', 'Questions about a game? Let us know.')}</p></div>
+    <a class="btn btn--ask" href="/contact/">${L('문의하기', 'Contact')}</a>
+  </div>
+</section>`;
+
 write('index.html', layout({
-  path: '/', current: 'home', titleKo: 'JmkFamily — AI와 함께 게임을 만드는 개인 개발자', titleEn: 'JmkFamily — Solo developer making games with AI', descKo: HOME_DESC_KO, descEn: HOME_DESC_EN,
-  body: [brandHero(), aboutBlock(), featuredBlock(), ...(LEGACY_ON ? [castBlock(), storyBlock({ home: true })] : []), contactBand()].join('\n\n'),
+  path: '/', current: 'home', titleKo: 'JmkFamilyGames', titleEn: 'JmkFamilyGames', descKo: HOME_DESC_KO, descEn: HOME_DESC_EN, bodyClass: 'is-home',
+  body: [showBlock(), sayBlock(), listBlock(), askBlock()].join('\n\n'),
 }));
 
 // ---------- 게임 목록 ----------
 write('games/index.html', layout({
-  path: '/games/', current: 'games', titleKo: '게임 — JmkFamily', titleEn: 'Games — JmkFamily', descKo: 'JmkFamily가 만든 게임 목록.', descEn: 'Games by JmkFamily.',
-  body: `${pageHead(L('게임', 'Games'), L('JmkFamily의 게임', 'Games by JmkFamily'), L('내부 테스트 중인 게임과 웹에서 해 볼 수 있는 게임을 모았습니다.', 'Games in internal testing, and one you can play on the web.'))}
+  path: '/games/', current: 'games', titleKo: '게임 — JmkFamilyGames', titleEn: 'Games — JmkFamilyGames', descKo: 'JmkFamilyGames가 만든 게임 목록.', descEn: 'Games by JmkFamilyGames.',
+  body: `${pageHead(L('게임', 'Games'), L('JmkFamilyGames의 게임', 'Games by JmkFamilyGames'), L('지금 내부 테스트하고 있는 게임을 모았습니다.', 'Games now in internal testing.'))}
 <section class="section section--tight">
   <div class="wrap">
     ${gameGrid()}
@@ -408,7 +452,7 @@ function writeStoryPage(slug, { playHref, playKo, playEn }) {
         <p class="cover__btns"><button class="btn btn--dark" type="button" data-act="next">${L('읽기 시작', 'Start reading')}</button></p>`;
   write(`games/${slug}/story/index.html`, layout({
     path: `/games/${slug}/story/`, current: 'games', bodyClass: 'is-reader', scripts: ['/assets/js/story.js'],
-    titleKo: `${g.name} 대본집 — JmkFamily`, titleEn: `${g.name} screenplay — JmkFamily`,
+    titleKo: `${g.name} 대본집 — JmkFamilyGames`, titleEn: `${g.name} screenplay — JmkFamilyGames`,
     descKo: `${g.name}의 이야기를 영화 대본 형식으로 한 장씩 넘겨 읽습니다.`, descEn: `Read the story of ${g.name} as a screenplay, one page at a time (Korean).`,
     ...(g.noindex ? { robots: 'noindex' } : {}),
     body: `<section class="reader" data-js="reader" data-slug="${slug}">
@@ -455,7 +499,7 @@ const extraDocs = existsSync(docsJson) ? JSON.parse(readFileSync(docsJson, 'utf8
 const related = `\n    <p class="play-band__note">${L('관련 문서', 'Related')}: <a class="text-link" href="/privacy.html">${L('개인정보처리방침', 'Privacy Policy')}</a>${extraDocs.map((d) => ` · <a class="text-link" href="${d.url}">${L(d.titleKo, d.titleEn)}</a>`).join('')}</p>`;
 const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'VideoGame', name: 'GunDraw', alternateName: '건드로우', genre: GENRE[1], gamePlatform: 'Android', operatingSystem: 'Android', url: ORIGIN + '/games/gundraw/', image: GAME_OG, inLanguage: ['ko', 'en'], ...(GD_STORE ? { installUrl: GD_STORE } : {}) });
 if (LEGACY_ON) write('games/gundraw/index.html', layout({
-  path: '/games/gundraw/', current: 'games', titleKo: 'GunDraw — JmkFamily', titleEn: 'GunDraw — JmkFamily',
+  path: '/games/gundraw/', current: 'games', titleKo: 'GunDraw — JmkFamilyGames', titleEn: 'GunDraw — JmkFamilyGames',
   descKo: GAME_DESC_KO, descEn: GAME_DESC_EN, jsonld: ld, ogImage: GAME_OG,
   body: [heroBlock(true), stepsBlock(), castBlock(), conceptBlock(), shotsBlock(), storySection('gundraw'), storyBlock(), playBand(related)].filter(Boolean).join('\n\n'),
 }));
@@ -518,7 +562,7 @@ if (RP_ON) {
 </section>`;
   const rpLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'VideoGame', name: RP.name, genre: RP.genre[1], gamePlatform: ['Web browser', 'PC'], url: ORIGIN + RP.href, ...(og ? { image: og } : {}), inLanguage: ['ko', 'en'], potentialAction: { '@type': 'PlayAction', target: RP.play } });
   write('games/redpill/index.html', layout({
-    path: RP.href, current: 'games', titleKo: 'RedPill — JmkFamily', titleEn: 'RedPill — JmkFamily',
+    path: RP.href, current: 'games', titleKo: 'RedPill — JmkFamilyGames', titleEn: 'RedPill — JmkFamilyGames',
     descKo: RP.desc[0] + ' 프로토타입 웹 데모입니다.', descEn: RP.desc[1] + ' The web demo is a prototype.', jsonld: rpLd, ...(og ? { ogImage: og } : {}),
     body: [rpHero, rpStory, storySection('redpill'), rpSteps, rpNotice, rpBand].filter(Boolean).join('\n\n'),
   }));
@@ -526,11 +570,11 @@ if (RP_ON) {
 
 if (RP_ON) writeStoryPage('redpill', { playHref: RP.play, playKo: '데모 체험', playEn: 'Try the demo' });
 
-// ---------- 약관·정책 ----------
+// ---------- 약관과 정책 ----------
 const docs = [{ url: '/privacy.html', titleKo: '개인정보처리방침', titleEn: 'Privacy Policy', date: '2026-11-27' }, ...extraDocs];
 write('docs/index.html', layout({
-  path: '/docs/', current: 'docs', titleKo: '약관·정책 — JmkFamily', titleEn: 'Policies — JmkFamily', descKo: '개인정보처리방침 등 약관·정책.', descEn: 'Privacy policy and other policies.',
-  body: `${pageHead(L('JmkFamily', 'JmkFamily'), L('약관·정책', 'Policies'))}
+  path: '/docs/', current: 'docs', titleKo: '약관과 정책 — JmkFamilyGames', titleEn: 'Policies — JmkFamilyGames', descKo: '개인정보처리방침 등 약관과 정책.', descEn: 'Privacy policy and other policies.',
+  body: `${pageHead(L('JmkFamilyGames', 'JmkFamilyGames'), L('약관과 정책', 'Policies'))}
 <section class="section section--tight">
   <div class="wrap wrap--narrow">
     <ul class="doc-list">
@@ -543,8 +587,8 @@ ${docs.map((d, i) => `      <li class="doc-list__item enter" style="--d:120ms;--
 
 // ---------- 문의 ----------
 write('contact/index.html', layout({
-  path: '/contact/', current: 'contact', titleKo: '문의 — JmkFamily', titleEn: 'Contact — JmkFamily', descKo: '운영자 문의 안내.', descEn: 'How to contact the operator.',
-  body: `${pageHead(L('JmkFamily', 'JmkFamily'), L('문의', 'Contact'))}
+  path: '/contact/', current: 'contact', titleKo: '문의 — JmkFamilyGames', titleEn: 'Contact — JmkFamilyGames', descKo: '운영자 문의 안내.', descEn: 'How to contact the operator.',
+  body: `${pageHead(L('JmkFamilyGames', 'JmkFamilyGames'), L('문의', 'Contact'))}
 <section class="section section--tight">
   <div class="wrap wrap--narrow">
     ${boardOn ? `<p class="contact-board enter" style="--d:120ms"><a class="btn btn--dark" href="/support/">${L('문의 게시판 (비밀글)', 'Support board (private)')}</a></p>` : ''}
@@ -567,7 +611,7 @@ write("support/admin/index.html", supp.admin);
 
 // ---------- 404 ----------
 write('404.html', layout({
-  path: '/404.html', titleKo: '페이지를 찾을 수 없습니다 — JmkFamily', titleEn: 'Page not found — JmkFamily', descKo: '없는 주소입니다.', descEn: 'This page does not exist.', robots: 'noindex', canonical: false,
+  path: '/404.html', titleKo: '페이지를 찾을 수 없습니다 — JmkFamilyGames', titleEn: 'Page not found — JmkFamilyGames', descKo: '없는 주소입니다.', descEn: 'This page does not exist.', robots: 'noindex', canonical: false,
   body: `<section class="not-found"><div class="wrap enter">
   <p class="not-found__code" aria-hidden="true">404</p>
   <h1 class="not-found__title">${L('페이지를 찾을 수 없습니다', 'Page not found')}</h1>
@@ -579,14 +623,14 @@ write('404.html', layout({
 // ---------- 개인정보처리방침(손으로 옮긴 판; 생성본이 이미 덮었으면 건드리지 않음) ----------
 const pp = join(SITE, 'privacy.html');
 if (existsSync(pp) && readFileSync(pp, 'utf8').includes('data-generated="docs"')) console.log('건너뜀 privacy.html (생성본 사용 중)');
-else write('privacy.html', layout({ path: '/privacy.html', current: '', titleKo: '개인정보처리방침 · Privacy Policy — JmkFamily', titleEn: 'Privacy Policy — JmkFamily', descKo: 'JmkFamily 게임의 개인정보처리방침.', descEn: 'Privacy policy for games by JmkFamily.', bilingual: true, body: privacyBody }));
+else write('privacy.html', layout({ path: '/privacy.html', current: '', titleKo: '개인정보처리방침 · Privacy Policy — JmkFamilyGames', titleEn: 'Privacy Policy — JmkFamilyGames', descKo: 'JmkFamilyGames 게임의 개인정보처리방침.', descEn: 'Privacy policy for games by JmkFamilyGames.', bilingual: true, body: privacyBody }));
 
 // ---------- robots / sitemap / app-ads ----------
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 const storyUrls = Object.values(STORIES).filter((g) => LEGACY_ON && BOOK[g.slug] && !g.noindex && (g.slug !== 'redpill' || RP_ON)).map((g) => `/games/${g.slug}/story/`);
 const urls = ['/', '/games/', ...(LEGACY_ON ? ['/games/gundraw/'] : []), ...(RP_ON ? [RP.href] : []), ...storyUrls, '/docs/', '/privacy.html', '/contact/', ...(boardOn ? ['/support/'] : []), ...extraDocs.map((d) => d.url)];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${ORIGIN}${u}</loc><lastmod>2026-11-27</lastmod></url>`).join('\n')}\n</urlset>\n`);
-write('app-ads.txt', `# app-ads.txt for JmkFamily
+write('app-ads.txt', `# app-ads.txt for JmkFamilyGames
 google.com, pub-8168028625158196, DIRECT, f08c47fec0942fa0
 `);
 write('.nojekyll', '');

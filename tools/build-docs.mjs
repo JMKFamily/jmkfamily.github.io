@@ -65,14 +65,14 @@ const published = []; const skipped = [];
 for (const d of DOCS) {
   if (!existsSync(d.src)) { skipped.push([d, '원본 파일 없음']); continue; }
   // HTML 주석(<!-- … -->)은 관리 메모라 게시하지 않고, 게시 조건 검사에서도 뺍니다.
-  const text = readFileSync(d.src, 'utf8').replace(/<!--[\s\S]*?-->/g, '').replace(/JMKFamily(?![./\w])/g, 'JmkFamily'); // 브랜드 표기 통일(URL·저장소 이름은 그대로)
+  const text = readFileSync(d.src, 'utf8').replace(/<!--[\s\S]*?-->/g, '').replace(/JMKFamily(?![./\w])/g, 'JmkFamilyGames'); // 브랜드 표기 통일(URL·저장소 이름은 그대로)
   const why = BLOCKERS.filter(([re]) => re.test(text)).map(([, n]) => n);
   if (why.length) { skipped.push([d, why.join(', ')]); continue; }
   if (d.privacy && !publishPrivacy) { skipped.push([d, '게시 가능하지만 --publish-privacy 없음(손으로 옮긴 판 유지)']); continue; }
   // 확률표는 시행일 대신 "최종 갱신일"을 씁니다.
   const date = ((d.updated ? /최종 갱신일은\s*(\d{4}-\d{2}-\d{2})/ : /(?:시행일|Effective date)\s*[:：]\s*(\d{4}-\d{2}-\d{2})/).exec(text) || [])[1] || '';
   const html = layout({
-    path: d.url, titleKo: `${d.ko} · ${d.en} — JmkFamily`, titleEn: `${d.en} — JmkFamily`, descKo: `JmkFamily 게임의 ${d.ko}.`, descEn: `${d.en} for games by JmkFamily.`, bilingual: true,
+    path: d.url, titleKo: `${d.ko} · ${d.en} — JmkFamilyGames`, titleEn: `${d.en} — JmkFamilyGames`, descKo: `JmkFamilyGames 게임의 ${d.ko}.`, descEn: `${d.en} for games by JmkFamilyGames.`, bilingual: true,
     body: `${pageHead(d.en, `${d.ko} · ${d.en}`)}\n<section class="section section--tight"><div class="wrap wrap--narrow"><article class="prose enter enter--fade" style="--d:120ms" data-generated="docs">\n${md(text)}\n</article></div></section>`,
   }).replace('<body class="is-bilingual">', '<body class="is-bilingual" data-generated="docs">');
   const f = join(SITE, d.out); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, html);

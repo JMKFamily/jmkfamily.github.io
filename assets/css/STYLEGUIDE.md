@@ -1,4 +1,4 @@
-# JmkFamily 사이트 스타일 가이드 v2 (assets/css/site.css)
+# JmkFamilyGames 사이트 스타일 가이드 v2 (assets/css/site.css)
 
 CSS 담당(web-css) 작성, 기준 명세 `web/docs/plan-v2.md`. 개발자는 이 문서의 클래스 이름과 마크업 골격을 그대로 쓰세요. 운영자 화면(`admin.css`)은 별개이며 이 파일을 읽지 않습니다.
 
@@ -41,9 +41,9 @@ CSS 담당(web-css) 작성, 기준 명세 `web/docs/plan-v2.md`. 개발자는 �
 
 ```html
 <header class="site-header"><div class="wrap site-header__in">
-  <a class="site-header__logo" href="/" aria-label="JmkFamily 홈">
+  <a class="site-header__logo" href="/" aria-label="JmkFamilyGames 홈">
     <img class="site-header__mark" src="/assets/brand/jmkfamily-symbol.svg" alt="" width="26" height="26">
-    <span class="site-header__word">JmkFamily</span></a>
+    <span class="site-header__word">JmkFamilyGames</span></a>
   <nav class="site-nav" id="site-nav">…<a class="site-nav__link" href="…" aria-current="page">…</a></nav>
   <div class="lang-switch">…<button class="lang-switch__btn" aria-pressed="true">한국어</button></div>
   <button class="menu-btn" aria-expanded="false"><span class="menu-btn__bar"></span>×3</button>

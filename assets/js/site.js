@@ -47,6 +47,24 @@
   var hubOn = wire('[data-js="hub-link"]', C.hubLink), officeOn = wire('[data-js="office-link"]', C.officeLink);
   if (hubOn || officeOn) [].forEach.call(d.querySelectorAll('[data-js="story"]'), function (el) { el.hidden = false; });
 
+  // ---- 홈 그림 슬라이드: 손으로 밀기, 화살표, 6초마다 넘어감(만지거나 움직임 줄이기면 멈춤) ----
+  (function () {
+    var box = d.querySelector('[data-js="show"]'); if (!box) return;
+    var q = function (k) { return box.querySelector('[data-js="show-' + k + '"]'); };
+    var tr = q('track'), items = tr.children, n = items.length, i = 0, hold = false, to;
+    box.style.setProperty('--n', n);
+    function mark(k) { i = k; box.style.setProperty('--i', i); q('now').textContent = (i < 9 ? '0' : '') + (i + 1); }
+    function go(k) { k = (k + n) % n; tr.scrollTo({ left: items[k].offsetLeft, behavior: reduce ? 'auto' : 'smooth' }); mark(k); }
+    tr.addEventListener('scroll', function () { clearTimeout(to); to = setTimeout(function () {
+      var best = 0; for (var k = 1; k < n; k++) if (Math.abs(items[k].offsetLeft - tr.scrollLeft) < Math.abs(items[best].offsetLeft - tr.scrollLeft)) best = k;
+      mark(best);
+    }, 120); }, { passive: true });
+    q('prev').addEventListener('click', function () { hold = true; go(i - 1); });
+    q('next').addEventListener('click', function () { hold = true; go(i + 1); });
+    ['pointerdown', 'focusin', 'wheel'].forEach(function (e) { tr.addEventListener(e, function () { hold = true; }, { passive: true }); });
+    if (!reduce) setInterval(function () { if (!hold && !d.hidden && !box.matches(':hover')) go(i + 1); }, 6000);
+  })();
+
   // ---- 컨셉아트 탭: 하나만 보이게, 좌우 화살표·Home·End로 이동 ----
   [].forEach.call(d.querySelectorAll('[data-js="concept"]'), function (box) {
     var tabs = [].slice.call(box.querySelectorAll('[role="tab"]'));

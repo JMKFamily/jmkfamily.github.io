@@ -1,4 +1,4 @@
-// /privacy.html 본문(손으로 옮긴 판). 2026-11-26: AppLovin 줄 삭제, JMKFamily -> JmkFamily, 초안 주석 삭제, 최종 수정일 추가.
+// /privacy.html 본문(손으로 옮긴 판). 2026-11-26: AppLovin 줄 삭제, JMKFamily -> JmkFamilyGames, 초안 주석 삭제, 최종 수정일 추가.
 // 원본(legal/privacy-policy.md)이 공개 가능해지면 build-docs.mjs --publish-privacy 로 생성본이 같은 주소를 덮습니다.
 const M = 'jmkfamilysupport@gmail.com';
 export const privacyBody = `<header class="page-head">
@@ -13,7 +13,7 @@ export const privacyBody = `<header class="page-head">
 <p class="prose__skip"><a href="#en">English ↓</a></p>
 <div lang="ko">
 <h2>개인정보처리방침</h2>
-<p class="prose__meta">시행일: 2026-11-16 · 최종 수정일: 2026-11-27 · 적용 대상: JmkFamily가 배포하는 모든 게임 앱과 웹 게임</p>
+<p class="prose__meta">시행일: 2026-11-16 · 최종 수정일: 2026-11-27 · 적용 대상: JmkFamilyGames가 배포하는 모든 게임 앱과 웹 게임</p>
 
 <h2>1. 수집하는 정보</h2>
 <p>게임은 회원가입을 받지 않으며 이름, 이메일, 전화번호 같은 정보를 직접 수집하지 않습니다. 단, 문의 게시판을 이용하면 5절의 정보를 받습니다. 게임 진행도와 설정은 사용자의 기기 안에만 저장됩니다.</p>
@@ -65,10 +65,10 @@ export const privacyBody = `<header class="page-head">
 
 <div lang="en" id="en">
 <h2>Privacy Policy</h2>
-<p class="prose__meta">Effective date: 2026-11-16 · Last updated: 2026-11-27 · Applies to all apps and web games published by JmkFamily.</p>
+<p class="prose__meta">Effective date: 2026-11-16 · Last updated: 2026-11-27 · Applies to all apps and web games published by JmkFamilyGames.</p>
 
 <h2>1. Information collected</h2>
-<p>JmkFamily games do not require an account, and the operator does not directly collect your name, email or phone number. However, if you use the inquiry board, the information described in section 5 is collected. Game progress and settings are stored only on your device.</p>
+<p>JmkFamilyGames games do not require an account, and the operator does not directly collect your name, email or phone number. However, if you use the inquiry board, the information described in section 5 is collected. Game progress and settings are stored only on your device.</p>
 
 <h2>2. Advertising</h2>
 <p>Free games are supported by ads. To serve ads, SDKs of the partners below may collect: advertising ID, device model and OS version, approximate location derived from IP address, ad impression and click data, and app usage data.</p>
@@ -80,7 +80,7 @@ export const privacyBody = `<header class="page-head">
 <p>You can reset or delete your advertising ID in Android Settings → Privacy → Ads. Users in the EEA and UK are shown a consent screen on first launch and can change their choice at any time in the game settings.</p>
 
 <h2>4. Children</h2>
-<p>JmkFamily games are not directed to children under 13, and the operator does not knowingly collect personal information from children.</p>
+<p>JmkFamilyGames games are not directed to children under 13, and the operator does not knowingly collect personal information from children.</p>
 
 <h2>5. Customer inquiries</h2>
 <p class="prose__meta">Customer inquiries section added (2026-11-27)</p>

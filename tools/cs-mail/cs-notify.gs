@@ -1,5 +1,5 @@
 /**
- * JmkFamily 문의 게시판 → CS 메일 알림 (Google Apps Script, 무료)
+ * JmkFamilyGames 문의 게시판 → CS 메일 알림 (Google Apps Script, 무료)
  *
  * CS 메일 계정에서 돌립니다. 10분마다 문의 게시판(Firestore tickets)에서 새 글만 읽어
  * 그 계정 자신(TO)에게 메일로 보냅니다. 받는 주소는 아래 TO 하나로 고정입니다.

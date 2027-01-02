@@ -9,7 +9,7 @@ const catOptions = [['bug', '버그·오류', 'Bug'], ['account', '계정·데�
 
 export function supportPages() {
   const board = layout({
-    path: '/support/', current: 'contact', titleKo: '문의 게시판 — JmkFamily', titleEn: 'Support board — JmkFamily', descKo: '비밀글로 문의를 남기고 답변을 확인하는 게시판.', descEn: 'Leave a private message and read the reply.',
+    path: '/support/', current: 'contact', titleKo: '문의 게시판 — JmkFamilyGames', titleEn: 'Support board — JmkFamilyGames', descKo: '비밀글로 문의를 남기고 답변을 확인하는 게시판.', descEn: 'Leave a private message and read the reply.',
     body: `${pageHead(L('문의','Support'), L('문의 게시판', 'Support board'), L('문의는 비밀글로 접수됩니다. 접수 번호와 비밀번호로 내 글과 답변을 확인할 수 있습니다.', 'Messages are private. Use your receipt number and password to read your message and the reply.'))}
 <section class="section section--tight">
   <div class="wrap wrap--narrow">
@@ -76,7 +76,7 @@ export function supportPages() {
 
   // 운영자 화면: noindex, 사이트맵·메뉴에 없음
   const admin = layout({
-    path: '/support/admin/', titleKo: '운영자 — JmkFamily', titleEn: 'Operator — JmkFamily', descKo: '운영자 전용 화면.', descEn: 'Operator only.', robots: 'noindex, nofollow',
+    path: '/support/admin/', titleKo: '운영자 — JmkFamilyGames', titleEn: 'Operator — JmkFamilyGames', descKo: '운영자 전용 화면.', descEn: 'Operator only.', robots: 'noindex, nofollow',
     body: `${pageHead('Operator', L('답변 쓰기', 'Reply desk'), '', false)}
 <section class="section section--tight">
   <div class="wrap wrap--narrow">

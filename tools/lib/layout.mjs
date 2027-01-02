@@ -16,7 +16,7 @@ export function img(src, w, h, { cls = '', alt = '', altEn = '', lazy = true, hi
 }
 
 const NAV = [
-  ['/', '홈', 'Home', 'home'], ['/games/', '게임', 'Games', 'games'], ['/docs/', '약관·정책', 'Policies', 'docs'], ['/contact/', '문의', 'Contact', 'contact'],
+  ['/', '홈', 'Home', 'home'], ['/games/', '게임', 'Games', 'games'], ['/docs/', '약관과 정책', 'Policies', 'docs'], ['/contact/', '문의', 'Contact', 'contact'],
 ];
 
 export function layout({ path, titleKo, titleEn, descKo, descEn, body, current = '', bilingual = false, jsonld = '', robots = '', canonical = true, ogImage = OG_IMAGE, bodyClass = '', scripts = [] }) {
@@ -36,7 +36,7 @@ ${robots ? `<meta name="robots" content="${robots}">\n` : ''}${canonical ? `<lin
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/brand/favicon-180.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="JmkFamily">
+<meta property="og:site_name" content="JmkFamilyGames">
 <meta property="og:title" content="${esc(titleKo)}">
 <meta property="og:description" content="${esc(descKo)}">
 <meta property="og:url" content="${url}">
@@ -62,9 +62,9 @@ ${robots ? `<meta name="robots" content="${robots}">\n` : ''}${canonical ? `<lin
 <a class="skip-link" href="#main">${L('본문으로 건너뛰기', 'Skip to content')}</a>
 <header class="site-header" data-js="site-header">
   <div class="wrap site-header__in">
-    <a class="site-header__logo" href="/" aria-label="JmkFamily 홈" data-en-label="JmkFamily home">
-      <img class="site-header__mark" src="/assets/brand/jmkfamily-symbol.svg" alt="" width="26" height="26">
-      <span class="site-header__word">JmkFamily</span>
+    <a class="site-header__logo" href="/" aria-label="JmkFamilyGames 홈" data-en-label="JmkFamilyGames home">
+      <img class="site-header__brand logo-light" src="/assets/brand/jfg-lockup.svg" alt="" width="1379" height="400">
+      <img class="site-header__brand logo-dark" src="/assets/brand/jfg-lockup-dark.svg" alt="" width="1379" height="400" aria-hidden="true">
     </a>
     <nav class="site-nav" id="site-nav" aria-label="주 메뉴" data-en-label="Main menu" data-js="site-nav">
         ${nav}
@@ -87,16 +87,16 @@ ${body}
       <li><a href="/games/">${L('게임', 'Games')}</a></li>
       <li><a href="/privacy.html">${L('개인정보처리방침', 'Privacy Policy')}</a></li>
       <li><a href="/terms.html">${L('이용약관', 'Terms of Use')}</a></li>
-      <li><a href="/account-deletion.html">${L('계정·데이터 삭제', 'Account deletion')}</a></li>
-      <li><a href="/docs/">${L('약관·정책', 'Policies')}</a></li>
+      <li><a href="/account-deletion.html">${L('계정과 데이터 삭제', 'Account deletion')}</a></li>
+      <li><a href="/docs/">${L('약관과 정책', 'Policies')}</a></li>
       <li><a href="/contact/">${L('문의', 'Contact')}</a></li>
       <li data-js="hub-link" hidden><a href="#" rel="nofollow noopener" target="_blank">${L('개발 로그', 'Development log')} ↗</a></li>
       <li data-js="office-link" hidden><a href="#" rel="nofollow noopener" target="_blank">${L('개발실 구경', 'Visit the dev office')} ↗</a></li>
     </ul>
     <div class="site-footer__end">
-      <p class="site-footer__copy">© 2026 JmkFamily<br><a href="mailto:${EMAIL}">${EMAIL}</a></p>
-      <img class="site-footer__logo logo-light" src="/assets/brand/jmkfamily-lockup.svg" alt="JmkFamily" width="1400" height="343" loading="lazy">
-      <img class="site-footer__logo logo-dark" src="/assets/brand/jmkfamily-lockup-dark.svg" alt="" width="1400" height="343" loading="lazy" aria-hidden="true">
+      <p class="site-footer__copy">© 2026-2027 JmkFamilyGames<br><a href="mailto:${EMAIL}">${EMAIL}</a></p>
+      <img class="site-footer__logo logo-light" src="/assets/brand/jfg-lockup.svg" alt="JmkFamilyGames" width="1379" height="400" loading="lazy">
+      <img class="site-footer__logo logo-dark" src="/assets/brand/jfg-lockup-dark.svg" alt="" width="1379" height="400" loading="lazy" aria-hidden="true">
     </div>
   </div>
 </footer>

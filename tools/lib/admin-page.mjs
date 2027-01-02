@@ -8,7 +8,7 @@ export function adminPage() {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title data-en="Reply desk — JmkFamily">답변 관리 — JmkFamily</title>
+<title data-en="Reply desk — JmkFamilyGames">답변 관리 — JmkFamilyGames</title>
 <meta name="description" content="운영자 전용 화면." data-en="Operator only.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="${url}">
@@ -18,8 +18,8 @@ export function adminPage() {
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/brand/favicon-180.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="JmkFamily">
-<meta property="og:title" content="답변 관리 — JmkFamily">
+<meta property="og:site_name" content="JmkFamilyGames">
+<meta property="og:title" content="답변 관리 — JmkFamilyGames">
 <meta property="og:description" content="운영자 전용 화면.">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${OG_IMAGE}">
@@ -32,7 +32,7 @@ export function adminPage() {
 <body class="adm">
 <header class="adm-bar">
   <div class="adm-bar__in">
-    <a class="adm-bar__brand" href="/">JmkFamily</a>
+    <a class="adm-bar__brand" href="/">JmkFamilyGames</a>
     <span class="adm-bar__title">${L('답변 관리', 'Reply desk')}</span>
     <span class="adm-bar__sp"></span>
     <button class="adm-link" type="button" id="ad-reload" hidden>${L('새로고침', 'Refresh')}</button>

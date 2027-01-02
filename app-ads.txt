@@ -1,2 +1,2 @@
-# app-ads.txt for JmkFamily
+# app-ads.txt for JmkFamilyGames
 google.com, pub-8168028625158196, DIRECT, f08c47fec0942fa0

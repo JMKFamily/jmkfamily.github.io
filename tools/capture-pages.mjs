@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const SITE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
-const out = args.find((a) => !a.startsWith('--') && !['--widths', '--lang'].includes(args[args.indexOf(a) - 1])) || 'C:/gamehub-bench/gamehub-web/web/captures/r1';
+const out = args.find((a) => !a.startsWith('--') && !['--widths', '--lang', '--only'].includes(args[args.indexOf(a) - 1])) || 'C:/gamehub-bench/gamehub-web/web/captures/r1';
 const wi = args.indexOf('--widths');
 const widths = wi >= 0 ? args[wi + 1].split(',').map(Number) : [360, 412, 768, 1280];
 const li = args.indexOf('--lang'); const lang = li >= 0 ? args[li + 1] : '';
@@ -18,7 +18,8 @@ const H = { 360: 780, 412: 860, 768: 1024, 1280: 800 };
 mkdirSync(out, { recursive: true });
 
 const { srv, port } = await serveSite();
-const pages = walkHtml().map((f) => '/' + relative(SITE, f).split('\\').join('/')).map((p) => p.replace(/index\.html$/, ''));
+const only = args.includes('--only') ? args[args.indexOf('--only') + 1].split(',') : null;
+const pages = walkHtml().map((f) => '/' + relative(SITE, f).split('\\').join('/')).map((p) => p.replace(/index\.html$/, '')).filter((p) => !only || only.includes(p === '/' ? 'home' : p));
 const browser = await launchChrome();
 const report = [];
 try {
